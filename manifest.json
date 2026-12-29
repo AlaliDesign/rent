@@ -1,0 +1,10 @@
+{
+  "name": "تواصل أولياء الأمور الذكي",
+  "short_name": "تواصل المدرسة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "ar"
+}
