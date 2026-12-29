@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>إيجار مبسّط | العلالي للبرمجة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +18,7 @@
       --accent: #0f766e;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: 'Tajawal', sans-serif;
     }
@@ -72,9 +75,7 @@
       transform: translateY(2px);
     }
 
-    .btn-metallic.active-tab svg {
-      stroke: #ffffff;
-    }
+    .btn-metallic.active-tab svg { stroke: #ffffff; }
 
     .btn-emerald {
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
@@ -158,7 +159,6 @@
 </head>
 <body>
   <div class="app-backdrop" id="appBackdrop">
-    <!-- الشريط العلوي -->
     <header class="w-full max-w-7xl mx-auto px-3 sm:px-5 pt-3 pb-2">
       <div class="glass-card rounded-2xl p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -180,88 +180,51 @@
 
         <nav class="flex flex-wrap items-center gap-2">
           <button onclick="switchTab('dashboard')" id="nav-dashboard" class="btn-metallic active-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10h14V10"/></svg>
             <span>الرئيسية</span>
           </button>
-
           <button onclick="openNewContract()" id="nav-contracts" class="btn-metallic rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span>عقد جديد</span>
           </button>
-
           <button onclick="switchTab('payments')" id="nav-payments" class="btn-metallic rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>الدفعات</span>
             <span id="badgeOverdue" class="hidden bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
           </button>
-
           <button onclick="switchTab('archive')" id="nav-archive" class="btn-metallic rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
             <span>الأرشيف</span>
           </button>
-
           <button onclick="switchTab('settings')" id="nav-settings" class="btn-metallic rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317a1 1 0 011.35-.936l1.39.463a1 1 0 00.95-.21l1.1-.98a1 1 0 011.415.07l1 1.15a1 1 0 00.89.33l1.45-.18a1 1 0 011.12 1.01l-.08 1.46a1 1 0 00.43.87l1.22.84a1 1 0 01.18 1.4l-.84 1.2a1 1 0 00-.11.96l.53 1.36a1 1 0 01-.55 1.29l-1.36.56a1 1 0 00-.56.6l-.48 1.38a1 1 0 01-1.26.62l-1.4-.46a1 1 0 00-.95.21l-1.1.98a1 1 0 01-1.415-.07l-1-1.15a1 1 0 00-.89-.33l-1.45.18a1 1 0 01-1.12-1.01l.08-1.46a1 1 0 00-.43-.87l-1.22-.84a1 1 0 01-.18-1.4l.84-1.2a1 1 0 00.11-.96l-.53-1.36a1 1 0 01.55-1.29l1.36-.56a1 1 0 00.56-.6l.48-1.38z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>الإعدادات</span>
           </button>
-
-          <button id="btnActivateLicense" onclick="openLicenseModal()" class="btn-amber rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <span>تفعيل النسخة الأصلية</span>
+          <button onclick="switchTab('guide')" id="nav-guide" class="btn-metallic rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>📖 التعليمات</span>
           </button>
-
-          <button onclick="toggleFullscreen()" title="وضع ملء الشاشة" class="btn-metallic rounded-xl p-2 text-xs font-bold flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
-            </svg>
-          </button>
+          <button id="btnPushSync" onclick="pushCloudSync()" class="btn-metallic rounded-xl px-3 py-2 text-xs font-bold">☁️ رفع للسحابة</button>
+          <button id="btnPullSync" onclick="pullCloudSync()" class="btn-metallic rounded-xl px-3 py-2 text-xs font-bold">🔄 سحب من السحابة</button>
+          <button id="btnActivateLicense" onclick="openLicenseModal()" class="btn-amber rounded-xl px-3 py-2 text-xs sm:text-sm font-bold">تفعيل النسخة الأصلية</button>
+          <button onclick="toggleFullscreen()" title="وضع ملء الشاشة" class="btn-metallic rounded-xl p-2 text-xs font-bold">⛶</button>
         </nav>
       </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 pb-4">
-
       <!-- 1. لوحة التحكم الرئيسية -->
       <section id="tab-dashboard" class="tab-pane active space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-teal-600 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">العقود النشطة</p>
-              <p id="statActiveContracts" class="text-2xl font-extrabold text-slate-900">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-teal-600">
+            <p class="text-xs font-bold text-slate-500 mb-1">العقود النشطة</p>
+            <p id="statActiveContracts" class="text-2xl font-extrabold text-slate-900">0</p>
           </div>
-
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-amber-500 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">مستحق خلال 7 أيام</p>
-              <p id="statDueSoon" class="text-2xl font-extrabold text-amber-600">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-amber-500">
+            <p class="text-xs font-bold text-slate-500 mb-1">مستحق خلال 7 أيام</p>
+            <p id="statDueSoon" class="text-2xl font-extrabold text-amber-600">0</p>
           </div>
-
-          <div onclick="jumpToOverdue()" class="glass-card rounded-2xl p-4 border-r-4 border-red-600 flex items-center justify-between cursor-pointer hover:brightness-95 transition">
-            <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">دفعات متأخرة</p>
-              <p id="statOverdue" class="text-2xl font-extrabold text-red-600">0</p>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-            </div>
+          <div onclick="jumpToOverdue()" class="glass-card rounded-2xl p-4 border-r-4 border-red-600 cursor-pointer hover:brightness-95 transition">
+            <p class="text-xs font-bold text-slate-500 mb-1">دفعات متأخرة</p>
+            <p id="statOverdue" class="text-2xl font-extrabold text-red-600">0</p>
           </div>
-
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-emerald-600 flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-slate-500 mb-1">المحصّل هذا الشهر</p>
-              <p class="text-xl sm:text-2xl font-extrabold text-emerald-700"><span id="statCollectedMonth">0</span> <span class="text-xs font-bold">ر.س</span></p>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2"/></svg>
-            </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-emerald-600">
+            <p class="text-xs font-bold text-slate-500 mb-1">المحصّل هذا الشهر</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-emerald-700"><span id="statCollectedMonth">0</span> <span class="text-xs font-bold">ر.س</span></p>
           </div>
         </div>
 
@@ -270,6 +233,7 @@
             <button type="button" onclick="openNewContract()" class="btn-emerald rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">+ إضافة عقد جديد</button>
             <button type="button" onclick="switchTab('payments')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">متابعة الدفعات والتنبيهات</button>
             <button type="button" onclick="switchTab('archive')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">البحث في الأرشيف</button>
+            <button type="button" onclick="switchTab('guide')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">📖 التعليمات والأرشفة</button>
             <button type="button" id="btnDashLetterhead" onclick="openLetterheadModal()" class="btn-amber rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">تعديل الكليشة والعنوان</button>
           </div>
           <p id="licenseStatusNote" class="text-xs font-bold text-amber-200"></p>
@@ -312,118 +276,67 @@
 
           <form id="contractForm" onsubmit="handleSaveContract(event)" class="space-y-6 w-full">
             <input type="hidden" id="editingContractId" value="" />
-
             <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4">
               <h3 class="text-sm font-extrabold text-teal-800 border-b border-slate-200 pb-2 mb-3">1. بيانات الطرف الأول (المؤجر / المالك)</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">اسم المالك (الطرف الأول) *</label>
-                  <input id="cOwnerName" required placeholder="الاسم الثلاثي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">رقم هوية الطرف الأول (المؤجر/المالك)</label>
-                  <input id="cOwnerId" placeholder="10XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">جوال المالك</label>
-                  <input id="cOwnerPhone" placeholder="05XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">اسم المالك *</label><input id="cOwnerName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">رقم هوية المالك</label><input id="cOwnerId" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">جوال المالك</label><input id="cOwnerPhone" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
               </div>
             </div>
 
             <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4">
               <h3 class="text-sm font-extrabold text-teal-800 border-b border-slate-200 pb-2 mb-3">2. بيانات الطرف الثاني (المستأجر)</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستأجر (الطرف الثاني) *</label>
-                  <input id="cTenantName" required placeholder="الاسم الثلاثي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">رقم هوية الطرف الثاني (المستأجر)</label>
-                  <input id="cTenantId" placeholder="10XXXXXXXX أو 2XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">جوال المستأجر (لواتساب) *</label>
-                  <input id="cTenantPhone" required placeholder="05XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">اسم المستأجر *</label><input id="cTenantName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">رقم هوية المستأجر</label><input id="cTenantId" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">جوال المستأجر (لواتساب) *</label><input id="cTenantPhone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
               </div>
             </div>
 
             <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4">
               <h3 class="text-sm font-extrabold text-teal-800 border-b border-slate-200 pb-2 mb-3">3. بيانات الوحدة والعقد والمرفقات</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">رقم العقد *</label>
-                  <input id="cNumber" required placeholder="مثال: 1004" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">رقم العقد *</label><input id="cNumber" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">نوع الوحدة *</label>
-                  <select id="cUnitType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    <option value="شقة">شقة</option>
-                    <option value="فيلا">فيلا</option>
-                    <option value="محل">محل</option>
-                    <option value="مكتب">مكتب</option>
-                    <option value="دور">دور</option>
-                    <option value="مستودع">مستودع</option>
+                  <select id="cUnitType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="شقة">شقة</option><option value="فيلا">فيلا</option><option value="محل">محل</option>
+                    <option value="مكتب">مكتب</option><option value="دور">دور</option><option value="مستودع">مستودع</option>
                   </select>
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">الحي *</label>
-                  <input id="cDistrict" required placeholder="مثال: النسيم الشرقي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">قيمة الإيجار السنوية (ر.س) *</label>
-                  <input id="cRentAmount" type="number" min="1" step="0.01" required placeholder="24000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">الحي *</label><input id="cDistrict" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">قيمة الإيجار السنوية (ر.س) *</label><input id="cRentAmount" type="number" min="1" step="0.01" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">دورة السداد *</label>
-                  <select id="cCycle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
-                    <option value="monthly">شهري (12 دفعة)</option>
-                    <option value="quarterly">ربع سنوي (4 دفعات)</option>
-                    <option value="semiannual">نصف سنوي (دفعتان)</option>
-                    <option value="annual">سنوي (دفعة واحدة)</option>
+                  <select id="cCycle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                    <option value="monthly">شهري (12 دفعة)</option><option value="quarterly">ربع سنوي (4 دفعات)</option>
+                    <option value="semiannual">نصف سنوي (دفعتان)</option><option value="annual">سنوي (دفعة واحدة)</option>
                   </select>
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">رابط أو إحداثيات الموقع (خرائط قوقل)</label>
-                  <input id="cLocation" placeholder="24.7136,46.6753 أو رابط قوقل ماب" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ بداية العقد *</label>
-                  <input id="cStartDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ نهاية العقد *</label>
-                  <input id="cEndDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">مرفق صورة العقد أو الوحدة</label>
-                  <input id="cImageFile" type="file" accept="image/*" onchange="previewContractImage(event)" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" />
-                </div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">رابط أو إحداثيات الموقع</label><input id="cLocation" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">تاريخ بداية العقد *</label><input id="cStartDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">تاريخ نهاية العقد *</label><input id="cEndDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">مرفق صورة العقد أو الوحدة</label><input id="cImageFile" type="file" accept="image/*" onchange="previewContractImage(event)" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" /></div>
                 <div class="md:col-span-2 lg:col-span-3">
-                  <div id="contractImagePreviewBox" class="w-full h-16 rounded-xl border border-dashed border-slate-400 bg-white flex items-center justify-center text-xs text-slate-400 overflow-hidden">
-                    لا توجد صورة مرفقة
-                  </div>
+                  <div id="contractImagePreviewBox" class="w-full h-16 rounded-xl border border-dashed border-slate-400 bg-white flex items-center justify-center text-xs text-slate-400 overflow-hidden">لا توجد صورة مرفقة</div>
                 </div>
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2 border-t border-slate-200">
-              <button type="button" onclick="switchTab('archive')" class="btn-metallic rounded-xl px-5 py-2.5 text-sm font-bold w-full sm:w-auto">إلغاء / الأرشيف</button>
-              <button type="submit" class="btn-emerald rounded-xl px-7 py-2.5 text-sm font-bold w-full sm:w-auto">حفظ العقد وتوليد الدفعات</button>
+              <button type="button" onclick="switchTab('archive')" class="btn-metallic rounded-xl px-5 py-2.5 text-sm font-bold">إلغاء / الأرشيف</button>
+              <button type="submit" class="btn-emerald rounded-xl px-7 py-2.5 text-sm font-bold">حفظ العقد وتوليد الدفعات</button>
             </div>
           </form>
         </div>
       </section>
 
-      <!-- 3. شاشة الدفعات والتنبيهات -->
+      <!-- 3. الدفعات -->
       <section id="tab-payments" class="tab-pane">
         <div class="glass-card rounded-2xl p-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">الدفعات والتنبيهات</h2>
-              <p class="text-xs text-slate-500">تأكيد السداد وإرسال تذكيرات الواتساب للمستأجرين</p>
-            </div>
+            <div><h2 class="text-base sm:text-lg font-extrabold text-slate-900">الدفعات والتنبيهات</h2><p class="text-xs text-slate-500">تأكيد السداد وإرسال تذكيرات الواتساب للمستأجرين</p></div>
             <div class="flex flex-wrap gap-1.5">
               <button onclick="setPaymentFilter('all')" id="pf-all" class="btn-metallic active-tab rounded-lg px-3 py-1.5 text-xs font-bold">الكل</button>
               <button onclick="setPaymentFilter('overdue')" id="pf-overdue" class="btn-metallic rounded-lg px-3 py-1.5 text-xs font-bold">متأخر</button>
@@ -431,18 +344,12 @@
               <button onclick="setPaymentFilter('paid')" id="pf-paid" class="btn-metallic rounded-lg px-3 py-1.5 text-xs font-bold">مدفوع</button>
             </div>
           </div>
-
           <div class="overflow-x-auto table-scroll max-h-[420px]">
             <table class="w-full text-right border-collapse">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 text-xs font-bold">
-                  <th class="p-2.5 rounded-r-lg">العقد</th>
-                  <th class="p-2.5">المستأجر / الجوال</th>
-                  <th class="p-2.5">الدفعة</th>
-                  <th class="p-2.5">المبلغ</th>
-                  <th class="p-2.5">تاريخ الاستحقاق</th>
-                  <th class="p-2.5">الحالة</th>
-                  <th class="p-2.5 rounded-l-lg text-center">الإجراءات</th>
+                  <th class="p-2.5 rounded-r-lg">العقد</th><th class="p-2.5">المستأجر / الجوال</th><th class="p-2.5">الدفعة</th>
+                  <th class="p-2.5">المبلغ</th><th class="p-2.5">تاريخ الاستحقاق</th><th class="p-2.5">الحالة</th><th class="p-2.5 rounded-l-lg text-center">الإجراءات</th>
                 </tr>
               </thead>
               <tbody id="paymentsTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -451,48 +358,30 @@
         </div>
       </section>
 
-      <!-- 4. الأرشيف والبحث الفوري -->
+      <!-- 4. الأرشيف -->
       <section id="tab-archive" class="tab-pane">
         <div class="glass-card rounded-2xl p-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">أرشيف العقود والبحث الفوري</h2>
-              <p class="text-xs text-slate-500">ابحث بالاسم، رقم الجوال، رقم العقد، أو اسم الحي</p>
-            </div>
-            <div class="flex items-center gap-2 w-full sm:w-80">
-              <input id="archiveSearchInput" oninput="renderArchive()" placeholder="ابحث هنا..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
-            </div>
+            <div><h2 class="text-base sm:text-lg font-extrabold text-slate-900">أرشيف العقود والبحث الفوري</h2><p class="text-xs text-slate-500">ابحث بالاسم، رقم الجوال، رقم العقد، أو اسم الحي</p></div>
+            <input id="archiveSearchInput" oninput="renderArchive()" placeholder="ابحث هنا..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
-
           <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[430px] overflow-y-auto table-scroll p-0.5"></div>
         </div>
       </section>
 
-      <!-- 5. لوحة الإعدادات والهوية -->
+      <!-- 5. الإعدادات -->
       <section id="tab-settings" class="tab-pane">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="glass-card rounded-2xl p-4 space-y-3">
             <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2">تخصيص الهوية والمظهر</h2>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم المكتب العقاري</label>
-              <input id="sOfficeName" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الوصف الفرعي / الكليشة أسفل العنوان</label>
-              <input id="sOfficeSubtitle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
-            </div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">اسم المكتب العقاري</label><input id="sOfficeName" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">الوصف الفرعي / الكليشة</label><input id="sOfficeSubtitle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">رفع شعار المكتب (Logo)</label>
-                <input id="sLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">لون خلفية البرنامج</label>
-                <input id="sBgColor" type="color" class="w-full h-9 rounded-xl border border-slate-300 p-1 bg-white cursor-pointer" />
-              </div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">رفع شعار المكتب</label><input id="sLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" /></div>
+              <div><label class="block text-xs font-bold text-slate-700 mb-1">لون الخلفية</label><input id="sBgColor" type="color" class="w-full h-9 rounded-xl border border-slate-300 p-1 bg-white" /></div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">أو رفع صورة خلفية للبرنامج</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">صورة خلفية للبرنامج</label>
               <div class="flex gap-2">
                 <input id="sBgImageFile" type="file" accept="image/*" onchange="handleBgImageUpload(event)" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" />
                 <button type="button" onclick="clearBgImage()" class="btn-metallic rounded-xl px-3 py-1.5 text-xs font-bold shrink-0">مسح</button>
@@ -508,21 +397,71 @@
 
           <div class="glass-card rounded-2xl p-4 space-y-3">
             <h2 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2">قالب واتساب والنسخ الاحتياطي</h2>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">قالب رسالة تذكير الواتساب</label>
-              <textarea id="sWhatsappTemplate" rows="4" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
-            </div>
+            <div><label class="block text-xs font-bold text-slate-700 mb-1">قالب رسالة تذكير الواتساب</label><textarea id="sWhatsappTemplate" rows="4" class="w-full rounded-xl border border-slate-300 p-2.5 text-sm"></textarea></div>
             <div class="border-t border-slate-200 pt-3">
               <p class="text-xs font-bold text-slate-700 mb-2">النسخ الاحتياطي والاستعادة (JSON)</p>
               <div class="flex flex-wrap gap-2">
-                <button id="btnExportBackup" onclick="exportBackupJSON()" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
-                  <span>تصدير نسخة احتياطية</span>
-                </button>
-                <label id="btnImportBackup" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                <button id="btnExportBackup" onclick="exportBackupJSON()" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">تصدير نسخة احتياطية</button>
+                <label id="btnImportBackup" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
                   <span>استيراد نسخة احتياطية</span>
                   <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
                 </label>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. التعليمات والأرشفة الآمنة -->
+      <section id="tab-guide" class="tab-pane">
+        <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">📖 تعليمات البرنامج ودليل الأزرار</h2>
+              <p class="text-xs text-slate-500">شرح مبسّط لكل زر + أداة أرشفة آمنة للحفاظ على سرعة الجهاز عند كثرة العقود والدفعات</p>
+            </div>
+            <button type="button" onclick="switchTab('dashboard')" class="btn-metallic rounded-xl px-3 py-1.5 text-xs font-bold">العودة للرئيسية</button>
+          </div>
+
+          <div class="rounded-2xl border-2 border-teal-600 bg-teal-50/70 p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-teal-900">⚡ معالجة الثقل عند كثرة البيانات (أرشفة وتفريغ آمن)</h3>
+            <p class="text-xs text-teal-800 leading-relaxed">
+              عند الضغط على الزر أدناه سيقوم البرنامج <strong>أولاً بتنزيل ملف أرشيف JSON</strong> يحفظ جميع العقود والدفعات للرجوع إليها مستقبلاً، ثم يفرّغ البيانات القديمة من الجهاز فقط لتخفيف الثقل.
+            </p>
+            <div class="flex flex-wrap gap-2 py-1 text-xs font-extrabold text-teal-900">
+              <span id="guideContractsCount" class="bg-white border border-teal-200 rounded-full px-3 py-1">العقود: 0</span>
+              <span id="guidePaymentsCount" class="bg-white border border-teal-200 rounded-full px-3 py-1">الدفعات: 0</span>
+              <span id="guideStorageSize" class="bg-white border border-teal-200 rounded-full px-3 py-1">حجم التخزين: 0 KB</span>
+            </div>
+            <button id="btnArchiveAndClear" type="button" onclick="archiveAndClearData()" class="btn-amber rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">
+              📦 تصدير أرشيف كامل ثم تفريغ البيانات من الجهاز
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">🏠 الرئيسية وبطاقات المؤشرات</h4>
+              <p class="text-slate-600">تعرض العقود النشطة، المستحق خلال 7 أيام، الدفعات المتأخرة، والمحصّل هذا الشهر. الضغط على «دفعات متأخرة» ينقلك مباشرة لفلتر المتأخر.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">➕ عقد جديد</h4>
+              <p class="text-slate-600">يدخل بيانات المالك والمستأجر والوحدة ويولّد جدول الدفعات تلقائياً حسب دورة السداد (شهري، ربع سنوي، نصف سنوي، سنوي).</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">💰 الدفعات وتذكير واتساب</h4>
+              <p class="text-slate-600">يتيح تأكيد سداد كل دفعة وتسجيل تاريخ السداد، وإرسال رسالة تذكير جاهزة للمستأجر عبر واتساب.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">🗂️ الأرشيف وطباعة العقد</h4>
+              <p class="text-slate-600">للبحث الفوري في العقود، وفتح معاينة العقد الرسمي للطباعة، وتعديل الكليشة والبنود، أو التعديل والحذف.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">☁️ رفع للسحابة / 🔄 سحب من السحابة</h4>
+              <p class="text-slate-600">للمزامنة السحابية بين الأجهزة المرتبطة بنفس الاشتراك، وتأكيد وجود نفس مفتاح الترخيص في جدول المتابعة.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <h4 class="font-extrabold text-slate-900 mb-1">🔑 تفعيل النسخة الأصلية و ⚙️ الإعدادات</h4>
+              <p class="text-slate-600">انسخ رمز طلب الجهاز وأرسله للمطور للتفعيل. ومن الإعدادات يمكنك تخصيص الشعار والخلفية وقالب واتساب واستعادة النسخ الاحتياطية.</p>
             </div>
           </div>
         </div>
@@ -562,7 +501,6 @@
     </div>
   </div>
 
-  <!-- باقي النوافذ كما هي -->
   <div id="detailsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3">
     <div class="glass-card rounded-2xl max-w-lg w-full p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2">
@@ -576,10 +514,8 @@
   <div id="deleteConfirmModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-red-100 space-y-4">
       <h3 class="text-lg font-extrabold text-red-700 border-b border-red-100 pb-3">⚠️ تحذير حذف سجل</h3>
-      <div class="space-y-2">
-        <p class="text-sm font-extrabold text-red-800">هل أنت متأكد من حذف العقد والبيانات الخاصة بالمستأجر:</p>
-        <strong id="deleteTenantName" class="text-slate-900 font-extrabold block"></strong>
-      </div>
+      <p class="text-sm font-extrabold text-red-800">هل أنت متأكد من حذف العقد والبيانات الخاصة بالمستأجر:</p>
+      <strong id="deleteTenantName" class="text-slate-900 font-extrabold block"></strong>
       <div class="flex items-center justify-center gap-3 pt-2">
         <button type="button" onclick="confirmDeleteContract()" class="btn-danger rounded-xl px-5 py-2.5 text-sm font-bold">نعم، تأكيد الحذف</button>
         <button type="button" onclick="closeDeleteModal()" class="bg-slate-500 hover:bg-slate-600 text-white rounded-xl px-5 py-2.5 text-sm font-bold">إلغاء</button>
@@ -608,26 +544,11 @@
         <button type="button" onclick="closeLetterheadModal()" class="btn-metallic rounded-lg px-2.5 py-1 text-xs font-bold">إغلاق</button>
       </div>
       <form onsubmit="saveLetterheadSettings(event)" class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">عنوان المكتب الرئيسي</label>
-          <input id="lhOfficeName" required class="w-full rounded-xl border border-slate-300 px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">الوصف الفرعي / الكليشة أسفل العنوان</label>
-          <input id="lhOfficeSubtitle" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">كليشة ترويسة العقد</label>
-          <input id="lhContractHeading" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">بنود وشروط العقد الافتراضية (كل بند في سطر)</label>
-          <textarea id="lhContractTerms" rows="5" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">تذييل العقد / بيانات التواصل</label>
-          <input id="lhContractFooter" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
-        </div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">عنوان المكتب الرئيسي</label><input id="lhOfficeName" required class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">الوصف الفرعي / الكليشة</label><input id="lhOfficeSubtitle" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">كليشة ترويسة العقد</label><input id="lhContractHeading" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">بنود وشروط العقد الافتراضية</label><textarea id="lhContractTerms" rows="5" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs sm:text-sm"></textarea></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">تذييل العقد / بيانات التواصل</label><input id="lhContractFooter" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
         <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-200">
           <button type="button" onclick="closeLetterheadModal()" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold">إلغاء</button>
           <button type="submit" class="btn-emerald rounded-xl px-5 py-2 text-xs sm:text-sm font-bold">حفظ وتحديث فوراً</button>
@@ -669,15 +590,19 @@
     let pendingDeleteContractId = null;
     let currentPrintContractId = null;
 
-    // ===== نظام التراخيص =====
     function getDeviceId() {
       let id = localStorage.getItem(DEVICE_STORAGE_KEY) || localStorage.getItem('alali_ejar_client_device');
-      if (!id) {
-        id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
-      }
+      if (!id) id = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
       localStorage.setItem(DEVICE_STORAGE_KEY, id);
       localStorage.setItem('alali_ejar_client_device', id);
       return id;
+    }
+
+    function getSavedLicenseObj() {
+      try {
+        const raw = localStorage.getItem(LICENSE_STORAGE_KEY) || localStorage.getItem('alali_ejar_client_license');
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
     }
 
     function clearLicense() {
@@ -686,15 +611,11 @@
     }
 
     function isProActive() {
-      const raw = localStorage.getItem(LICENSE_STORAGE_KEY) || localStorage.getItem('alali_ejar_client_license');
-      const saved = raw ? JSON.parse(raw) : null;
+      const saved = getSavedLicenseObj();
       if (!saved || saved.deviceId !== getDeviceId() || saved.verified !== true) return false;
       if (saved.expiresAt) {
         const exp = new Date(String(saved.expiresAt) + 'T23:59:59');
-        if (!isNaN(exp.getTime()) && new Date() > exp) {
-          clearLicense();
-          return false;
-        }
+        if (!isNaN(exp.getTime()) && new Date() > exp) { clearLicense(); return false; }
       }
       return true;
     }
@@ -718,7 +639,7 @@
           : `النسخة التجريبية: حد أقصى (${DEMO_MAX_CONTRACTS}) عقود، وتُقفل فيها الطباعة، التعديل، الحذف، والنسخ الاحتياطي.`;
       }
 
-      ['btnDashLetterhead', 'btnSettingsLetterhead', 'btnClearData', 'btnExportBackup'].forEach(id => {
+      ['btnDashLetterhead', 'btnSettingsLetterhead', 'btnClearData', 'btnExportBackup', 'btnArchiveAndClear'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = !pro;
       });
@@ -728,21 +649,13 @@
 
     function openLicenseModal() {
       document.getElementById('licDeviceCode').value = getDeviceId();
+      const saved = getSavedLicenseObj();
+      if (saved?.licenseKey) document.getElementById('licKeyInput').value = saved.licenseKey;
       document.getElementById('licStatusText').textContent = '';
-      const m = document.getElementById('licenseModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
+      const m = document.getElementById('licenseModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closeLicenseModal() {
-      const m = document.getElementById('licenseModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    function copyLicenseDeviceCode() {
-      const code = getDeviceId();
-      navigator.clipboard?.writeText(code).catch(() => {});
-      document.getElementById('licStatusText').textContent = 'تم نسخ رمز الجهاز: ' + code;
-    }
+    function closeLicenseModal() { const m = document.getElementById('licenseModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function copyLicenseDeviceCode() { const code = getDeviceId(); navigator.clipboard?.writeText(code).catch(() => {}); document.getElementById('licStatusText').textContent = 'تم نسخ رمز الجهاز: ' + code; }
 
     async function verifyLicenseActivation() {
       const key = document.getElementById('licKeyInput').value.trim().toUpperCase();
@@ -759,132 +672,135 @@
         const res = await fetch(url, { method: 'GET' });
         const data = await res.json();
         if (data && data.valid === true) {
-          const lic = { deviceId: devId, verified: true, expiresAt: data.expiresAt || null, activatedAt: new Date().toISOString() };
+          const lic = { deviceId: devId, licenseKey: key, verified: true, expiresAt: data.expiresAt || null, activatedAt: new Date().toISOString() };
           localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(lic));
           localStorage.setItem('alali_ejar_client_license', JSON.stringify(lic));
-          closeLicenseModal();
-          applyLicenseUI();
-          renderDashboard(); renderPayments(); renderArchive();
+          closeLicenseModal(); applyLicenseUI(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats();
           showToast('تم تفعيل النسخة الأصلية بنجاح');
-        } else if (data && data.reason === 'subscription_suspended') {
-          clearLicense(); applyLicenseUI();
-          statusEl.textContent = 'تم إيقاف الاشتراك على هذا الجهاز. تواصل مع محمد العلالي.';
-        } else if (data && data.reason === 'expired') {
-          clearLicense(); applyLicenseUI();
-          statusEl.textContent = `انتهت صلاحية الترخيص بتاريخ (${data.expiresAt || ''}).`;
         } else {
-          statusEl.textContent = 'رمز التفعيل غير صحيح أو غير مخصص لهذا الجهاز.';
+          statusEl.textContent = data?.reason === 'expired' ? `انتهت صلاحية الترخيص (${data.expiresAt || ''}).` : 'رمز التفعيل غير صحيح أو غير مخصص لهذا الجهاز.';
         }
-      } catch {
-        statusEl.textContent = 'تعذر الاتصال بخادم التحقق.';
-      } finally {
-        btn.disabled = false;
-      }
+      } catch { statusEl.textContent = 'تعذر الاتصال بخادم التحقق.'; }
+      finally { btn.disabled = false; }
     }
 
-    // ===== أدوات مساعدة =====
+    async function pushCloudSync() {
+      const saved = getSavedLicenseObj();
+      const key = String(saved?.licenseKey || document.getElementById('licKeyInput')?.value || '').trim().toUpperCase();
+      if (!key) { showToast('أدخل رمز التفعيل أولاً للمزامنة', 'warning'); openLicenseModal(); return; }
+      try {
+        await fetch(VERIFY_ENDPOINT, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ licenseKey: key, data: JSON.stringify(appState) })
+        });
+        showToast('تم إرسال البيانات إلى السحابة ☁️');
+      } catch { showToast('تعذّر إرسال البيانات إلى السحابة', 'error'); }
+    }
+
+    async function pullCloudSync() {
+      const saved = getSavedLicenseObj();
+      const key = String(saved?.licenseKey || document.getElementById('licKeyInput')?.value || '').trim().toUpperCase();
+      if (!key) { showToast('أدخل رمز التفعيل أولاً للسحب', 'warning'); openLicenseModal(); return; }
+      try {
+        const sep = VERIFY_ENDPOINT.includes('?') ? '&' : '?';
+        const res = await fetch(`${VERIFY_ENDPOINT}${sep}action=pull&licenseKey=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        if (data && data.ok && data.data) {
+          const parsed = JSON.parse(data.data);
+          if (parsed && Array.isArray(parsed.contracts)) {
+            appState = { settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }, contracts: parsed.contracts, payments: parsed.payments || [] };
+            saveState(); applyBranding(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats();
+            showToast('تم سحب أحدث البيانات من السحابة 🔄');
+          }
+        } else showToast('لا توجد بيانات سحابية محفوظة لهذا الاشتراك', 'warning');
+      } catch { showToast('تعذّر السحب من السحابة', 'error'); }
+    }
+
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toastBox');
       const el = document.createElement('div');
       const colors = type === 'error' ? 'bg-red-600 text-white' : type === 'warning' ? 'bg-amber-600 text-white' : 'bg-teal-700 text-white';
       el.className = `toast-item ${colors} rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold shadow-xl border border-white/20`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+      el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 3200);
     }
 
     function formatMoney(num) { return Number(num || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
     function todayISO() { return new Date().toISOString().split('T')[0]; }
-    function addMonthsISO(dateStr, months) {
-      const d = new Date(dateStr + 'T00:00:00');
-      d.setMonth(d.getMonth() + months);
-      return d.toISOString().split('T')[0];
-    }
-    function diffDaysFromToday(dateStr) {
-      const t = new Date(todayISO() + 'T00:00:00');
-      const d = new Date(dateStr + 'T00:00:00');
-      return Math.round((d - t) / (1000 * 60 * 60 * 24));
-    }
-    function normalizeSaudiPhone(phone) {
-      const clean = String(phone || '').replace(/\D/g, '');
-      if (clean.startsWith('05')) return '966' + clean.slice(1);
-      if (clean.startsWith('5') && clean.length === 9) return '966' + clean;
-      return clean;
-    }
-    function getLocationUrl(loc) {
-      if (!loc) return '';
-      const trimmed = loc.trim();
-      if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
-    }
-    function getPaymentStatus(payment) {
-      if (payment.paid) return 'paid';
-      const days = diffDaysFromToday(payment.dueDate);
-      if (days < 0) return 'overdue';
-      if (days <= 7) return 'soon';
-      return 'upcoming';
-    }
-    function getCycleLabel(cycle) {
-      return ({ monthly: 'شهري', quarterly: 'ربع سنوي', semiannual: 'نصف سنوي', annual: 'سنوي' })[cycle] || cycle;
-    }
+    function addMonthsISO(dateStr, months) { const d = new Date(dateStr + 'T00:00:00'); d.setMonth(d.getMonth() + months); return d.toISOString().split('T')[0]; }
+    function diffDaysFromToday(dateStr) { const t = new Date(todayISO() + 'T00:00:00'); const d = new Date(dateStr + 'T00:00:00'); return Math.round((d - t) / (1000 * 60 * 60 * 24)); }
+    function normalizeSaudiPhone(phone) { const c = String(phone || '').replace(/\D/g, ''); if (c.startsWith('05')) return '966' + c.slice(1); if (c.startsWith('5') && c.length === 9) return '966' + c; return c; }
+    function getLocationUrl(loc) { if (!loc) return ''; const t = loc.trim(); return (t.startsWith('http://') || t.startsWith('https://')) ? t : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t)}`; }
+    function getPaymentStatus(p) { if (p.paid) return 'paid'; const d = diffDaysFromToday(p.dueDate); return d < 0 ? 'overdue' : d <= 7 ? 'soon' : 'upcoming'; }
+    function getCycleLabel(cycle) { return ({ monthly: 'شهري', quarterly: 'ربع سنوي', semiannual: 'نصف سنوي', annual: 'سنوي' })[cycle] || cycle; }
 
     function buildDemoData() {
       const today = new Date();
       const isoOffset = (days) => { const d = new Date(today); d.setDate(d.getDate() + days); return d.toISOString().split('T')[0]; };
-      const contracts = [
-        { id: 'c_demo_1', contractNumber: '1001', unitType: 'شقة', district: 'النسيم الشرقي', rentAmount: 24000, ownerName: 'فهد عبدالله العتيبي', ownerId: '1023456789', ownerPhone: '0501112233', tenantName: 'خالد محمد الشمري', tenantId: '1098765432', tenantPhone: '0554443322', cycle: 'semiannual', startDate: isoOffset(-185), endDate: isoOffset(180), location: '24.7254,46.8351', imageBase64: '' },
-        { id: 'c_demo_2', contractNumber: '1002', unitType: 'محل', district: 'الروضة', rentAmount: 36000, ownerName: 'سعد إبراهيم الدوسري', ownerId: '1034567891', ownerPhone: '0547778899', tenantName: 'سلطان ناصر القحطاني', tenantId: '1087654321', tenantPhone: '0562221100', cycle: 'quarterly', startDate: isoOffset(-86), endDate: isoOffset(279), location: '24.7310,46.7740', imageBase64: '' },
-        { id: 'c_demo_3', contractNumber: '1003', unitType: 'فيلا', district: 'الرمال', rentAmount: 60000, ownerName: 'عبدالرحمن سالم الحربي', ownerId: '1045678912', ownerPhone: '0593334455', tenantName: 'بندر عبدالعزيز الزهراني', tenantId: '1076543219', tenantPhone: '0536667788', cycle: 'semiannual', startDate: isoOffset(-20), endDate: isoOffset(345), location: '24.8421,46.8122', imageBase64: '' }
-      ];
-      const payments = [
-        { id: 'p_demo_1', contractId: 'c_demo_1', installmentNo: 1, amount: 12000, dueDate: isoOffset(-185), paid: true, paidDate: isoOffset(-184) },
-        { id: 'p_demo_2', contractId: 'c_demo_1', installmentNo: 2, amount: 12000, dueDate: isoOffset(-5), paid: false, paidDate: '' },
-        { id: 'p_demo_3', contractId: 'c_demo_2', installmentNo: 1, amount: 9000, dueDate: isoOffset(-86), paid: true, paidDate: isoOffset(-85) },
-        { id: 'p_demo_4', contractId: 'c_demo_2', installmentNo: 2, amount: 9000, dueDate: isoOffset(4), paid: false, paidDate: '' },
-        { id: 'p_demo_5', contractId: 'c_demo_3', installmentNo: 1, amount: 30000, dueDate: isoOffset(-12), paid: true, paidDate: isoOffset(-10) },
-        { id: 'p_demo_6', contractId: 'c_demo_3', installmentNo: 2, amount: 30000, dueDate: isoOffset(160), paid: false, paidDate: '' }
-      ];
-      return { contracts, payments };
+      return {
+        contracts: [
+          { id: 'c_demo_1', contractNumber: '1001', unitType: 'شقة', district: 'النسيم الشرقي', rentAmount: 24000, ownerName: 'فهد عبدالله العتيبي', ownerId: '1023456789', ownerPhone: '0501112233', tenantName: 'خالد محمد الشمري', tenantId: '1098765432', tenantPhone: '0554443322', cycle: 'semiannual', startDate: isoOffset(-185), endDate: isoOffset(180), location: '24.7254,46.8351', imageBase64: '' },
+          { id: 'c_demo_2', contractNumber: '1002', unitType: 'محل', district: 'الروضة', rentAmount: 36000, ownerName: 'سعد إبراهيم الدوسري', ownerId: '1034567891', ownerPhone: '0547778899', tenantName: 'سلطان ناصر القحطاني', tenantId: '1087654321', tenantPhone: '0562221100', cycle: 'quarterly', startDate: isoOffset(-86), endDate: isoOffset(279), location: '24.7310,46.7740', imageBase64: '' },
+          { id: 'c_demo_3', contractNumber: '1003', unitType: 'فيلا', district: 'الرمال', rentAmount: 60000, ownerName: 'عبدالرحمن سالم الحربي', ownerId: '1045678912', ownerPhone: '0593334455', tenantName: 'بندر عبدالعزيز الزهراني', tenantId: '1076543219', tenantPhone: '0536667788', cycle: 'semiannual', startDate: isoOffset(-20), endDate: isoOffset(345), location: '24.8421,46.8122', imageBase64: '' }
+        ],
+        payments: [
+          { id: 'p_demo_1', contractId: 'c_demo_1', installmentNo: 1, amount: 12000, dueDate: isoOffset(-185), paid: true, paidDate: isoOffset(-184) },
+          { id: 'p_demo_2', contractId: 'c_demo_1', installmentNo: 2, amount: 12000, dueDate: isoOffset(-5), paid: false, paidDate: '' },
+          { id: 'p_demo_3', contractId: 'c_demo_2', installmentNo: 1, amount: 9000, dueDate: isoOffset(-86), paid: true, paidDate: isoOffset(-85) },
+          { id: 'p_demo_4', contractId: 'c_demo_2', installmentNo: 2, amount: 9000, dueDate: isoOffset(4), paid: false, paidDate: '' },
+          { id: 'p_demo_5', contractId: 'c_demo_3', installmentNo: 1, amount: 30000, dueDate: isoOffset(-12), paid: true, paidDate: isoOffset(-10) },
+          { id: 'p_demo_6', contractId: 'c_demo_3', installmentNo: 2, amount: 30000, dueDate: isoOffset(160), paid: false, paidDate: '' }
+        ]
+      };
     }
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
-      catch { showToast('تعذر الحفظ المحلي: قد تكون مساحة الصور ممتلئة', 'error'); }
-    }
-
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch { showToast('تعذر الحفظ المحلي — يُنصح بأرشفة البيانات القديمة من قسم التعليمات', 'error'); } }
     function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
+      if (raw) { try { const parsed = JSON.parse(raw); appState = { settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }, contracts: Array.isArray(parsed.contracts) ? parsed.contracts : [], payments: Array.isArray(parsed.payments) ? parsed.payments : [] }; return; } catch {} }
+      const demo = buildDemoData(); appState = { settings: { ...DEFAULT_SETTINGS }, contracts: demo.contracts, payments: demo.payments }; saveState();
+    }
+
+    function renderGuideStats() {
+      const cEl = document.getElementById('guideContractsCount');
+      const pEl = document.getElementById('guidePaymentsCount');
+      const sEl = document.getElementById('guideStorageSize');
+      if (!cEl || !pEl || !sEl) return;
+      const kb = (new Blob([JSON.stringify(appState)]).size / 1024).toFixed(1);
+      cEl.textContent = `العقود: ${appState.contracts.length}`;
+      pEl.textContent = `الدفعات: ${appState.payments.length}`;
+      sEl.textContent = `حجم التخزين: ${kb} KB`;
+    }
+
+    async function saveJsonFile(fileName, content) {
+      if (window.showSaveFilePicker) {
         try {
-          const parsed = JSON.parse(raw);
-          appState = {
-            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
-            contracts: Array.isArray(parsed.contracts) ? parsed.contracts : [],
-            payments: Array.isArray(parsed.payments) ? parsed.payments : []
-          };
-          return;
-        } catch {}
+          const handle = await window.showSaveFilePicker({ suggestedName: fileName, types: [{ description: 'JSON File', accept: { 'application/json': ['.json'] } }] });
+          const w = await handle.createWritable(); await w.write(content); await w.close(); return true;
+        } catch (e) { if (e && e.name === 'AbortError') return false; }
       }
-      const demo = buildDemoData();
-      appState = { settings: { ...DEFAULT_SETTINGS }, contracts: demo.contracts, payments: demo.payments };
-      saveState();
+      const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); return true;
+    }
+
+    async function archiveAndClearData() {
+      if (!isProActive()) { showToast('الأرشفة متاحة في النسخة الأصلية', 'warning'); return; }
+      if (!appState.contracts.length && !appState.payments.length) { showToast('لا توجد بيانات لأرشفتها', 'warning'); return; }
+      const ok = await saveJsonFile(`ejar-archive-${todayISO()}.json`, JSON.stringify({ archivedAt: new Date().toISOString(), contracts: appState.contracts, payments: appState.payments }, null, 2));
+      if (!ok) { showToast('تم إلغاء الأرشفة — لم يتم مسح أي بيانات', 'warning'); return; }
+      appState.contracts = []; appState.payments = []; saveState();
+      renderDashboard(); renderPayments(); renderArchive(); renderGuideStats();
+      showToast('تمت أرشفة البيانات وتفريغ الجهاز بنجاح');
     }
 
     function applyBranding() {
       const s = appState.settings;
       document.getElementById('headerOfficeName').textContent = s.officeName || DEFAULT_SETTINGS.officeName;
       document.getElementById('headerSubtitle').textContent = s.officeSubtitle || DEFAULT_SETTINGS.officeSubtitle;
-      document.title = `إيجار مبسّط | ${s.officeName || 'العلالي للبرمجة'}`;
-
       const logoBox = document.getElementById('officeLogoContainer');
-      logoBox.innerHTML = s.logoBase64
-        ? `<img src="${s.logoBase64}" alt="شعار المكتب" class="w-full h-full object-cover" />`
-        : `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9 20v-5h6v5" /></svg>`;
-
-      document.body.style.backgroundImage = s.bgImageBase64
-        ? `url(${s.bgImageBase64})`
-        : `linear-gradient(135deg, ${s.bgColor || '#0f172a'} 0%, #1e293b 50%, #0f766e 100%)`;
-
+      logoBox.innerHTML = s.logoBase64 ? `<img src="${s.logoBase64}" alt="شعار المكتب" class="w-full h-full object-cover" />` : `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9 20v-5h6v5" /></svg>`;
+      document.body.style.backgroundImage = s.bgImageBase64 ? `url(${s.bgImageBase64})` : `linear-gradient(135deg, ${s.bgColor || '#0f172a'} 0%, #1e293b 50%, #0f766e 100%)`;
       document.getElementById('sOfficeName').value = s.officeName || '';
       document.getElementById('sOfficeSubtitle').value = s.officeSubtitle || '';
       document.getElementById('sBgColor').value = s.bgColor || '#0f172a';
@@ -892,31 +808,25 @@
     }
 
     function openLetterheadModal() {
-      if (!isProActive()) { showToast('تعديل الكليشة متاح في النسخة الأصلية المفعّلة', 'warning'); return; }
+      if (!isProActive()) { showToast('تعديل الكليشة متاح في النسخة الأصلية', 'warning'); return; }
       const s = appState.settings;
-      document.getElementById('lhOfficeName').value = s.officeName || DEFAULT_SETTINGS.officeName;
-      document.getElementById('lhOfficeSubtitle').value = s.officeSubtitle || DEFAULT_SETTINGS.officeSubtitle;
-      document.getElementById('lhContractHeading').value = s.contractHeading || DEFAULT_SETTINGS.contractHeading;
-      document.getElementById('lhContractTerms').value = s.contractTerms || DEFAULT_SETTINGS.contractTerms;
-      document.getElementById('lhContractFooter').value = s.contractFooter || DEFAULT_SETTINGS.contractFooter;
+      document.getElementById('lhOfficeName').value = s.officeName; document.getElementById('lhOfficeSubtitle').value = s.officeSubtitle;
+      document.getElementById('lhContractHeading').value = s.contractHeading; document.getElementById('lhContractTerms').value = s.contractTerms;
+      document.getElementById('lhContractFooter').value = s.contractFooter;
       const m = document.getElementById('letterheadModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closeLetterheadModal() {
-      const m = document.getElementById('letterheadModal'); m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    function saveLetterheadSettings(event) {
-      event.preventDefault();
-      appState.settings.officeName = document.getElementById('lhOfficeName').value.trim() || DEFAULT_SETTINGS.officeName;
-      appState.settings.officeSubtitle = document.getElementById('lhOfficeSubtitle').value.trim() || DEFAULT_SETTINGS.officeSubtitle;
-      appState.settings.contractHeading = document.getElementById('lhContractHeading').value.trim() || DEFAULT_SETTINGS.contractHeading;
-      appState.settings.contractTerms = document.getElementById('lhContractTerms').value.trim() || DEFAULT_SETTINGS.contractTerms;
-      appState.settings.contractFooter = document.getElementById('lhContractFooter').value.trim();
+    function closeLetterheadModal() { const m = document.getElementById('letterheadModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveLetterheadSettings(e) {
+      e.preventDefault();
+      const s = appState.settings;
+      s.officeName = document.getElementById('lhOfficeName').value.trim() || DEFAULT_SETTINGS.officeName;
+      s.officeSubtitle = document.getElementById('lhOfficeSubtitle').value.trim() || DEFAULT_SETTINGS.officeSubtitle;
+      s.contractHeading = document.getElementById('lhContractHeading').value.trim() || DEFAULT_SETTINGS.contractHeading;
+      s.contractTerms = document.getElementById('lhContractTerms').value.trim() || DEFAULT_SETTINGS.contractTerms;
+      s.contractFooter = document.getElementById('lhContractFooter').value.trim();
       saveState(); applyBranding(); closeLetterheadModal();
-      const printModal = document.getElementById('printContractModal');
-      if (currentPrintContractId && !printModal.classList.contains('hidden')) openPrintContract(currentPrintContractId);
-      showToast('تم تحديث الكليشة والعنوان وبنود العقد بنجاح');
+      if (currentPrintContractId && !document.getElementById('printContractModal').classList.contains('hidden')) openPrintContract(currentPrintContractId);
+      showToast('تم تحديث الكليشة بنجاح');
     }
 
     function switchTab(tabName) {
@@ -927,332 +837,136 @@
       if (tabName === 'dashboard') renderDashboard();
       if (tabName === 'payments') renderPayments();
       if (tabName === 'archive') renderArchive();
+      if (tabName === 'guide') renderGuideStats();
     }
 
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    }
-
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
     function openNewContract() { resetContractForm(); switchTab('contracts'); }
     function jumpToOverdue() { switchTab('payments'); setPaymentFilter('overdue'); }
 
     function openWhatsAppReminder(paymentId) {
       if (!isProActive()) { showToast('إرسال تذكير واتساب متاح في النسخة الأصلية', 'warning'); return; }
-      const payment = appState.payments.find(p => p.id === paymentId);
-      const contract = payment && appState.contracts.find(c => c.id === payment.contractId);
-      if (!contract) return;
+      const p = appState.payments.find(x => x.id === paymentId);
+      const c = p && appState.contracts.find(x => x.id === p.contractId);
+      if (!c) return;
       const msg = (appState.settings.whatsappTemplate || DEFAULT_SETTINGS.whatsappTemplate)
-        .replaceAll('{اسم_المستأجر}', contract.tenantName)
-        .replaceAll('{المبلغ}', formatMoney(payment.amount))
-        .replaceAll('{تاريخ_الاستحقاق}', payment.dueDate)
-        .replaceAll('{اسم_المكتب}', appState.settings.officeName || DEFAULT_SETTINGS.officeName);
-      window.open(`https://wa.me/${normalizeSaudiPhone(contract.tenantPhone)}?text=${encodeURIComponent(msg)}`, '_blank');
+        .replaceAll('{اسم_المستأجر}', c.tenantName).replaceAll('{المبلغ}', formatMoney(p.amount))
+        .replaceAll('{تاريخ_الاستحقاق}', p.dueDate).replaceAll('{اسم_المكتب}', appState.settings.officeName);
+      window.open(`https://wa.me/${normalizeSaudiPhone(c.tenantPhone)}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function renderDashboard() {
       const pro = isProActive();
-      let dueSoonCount = 0, overdueCount = 0, collectedThisMonth = 0;
-      const now = new Date(), curMonth = now.getMonth(), curYear = now.getFullYear();
-
+      let dueSoon = 0, overdue = 0, collected = 0;
+      const now = new Date();
       appState.payments.forEach(p => {
         const st = getPaymentStatus(p);
-        if (st === 'soon') dueSoonCount++;
-        if (st === 'overdue') overdueCount++;
-        if (p.paid && p.paidDate) {
-          const pd = new Date(p.paidDate + 'T00:00:00');
-          if (pd.getMonth() === curMonth && pd.getFullYear() === curYear) collectedThisMonth += Number(p.amount || 0);
-        }
+        if (st === 'soon') dueSoon++; if (st === 'overdue') overdue++;
+        if (p.paid && p.paidDate) { const pd = new Date(p.paidDate + 'T00:00:00'); if (pd.getMonth() === now.getMonth() && pd.getFullYear() === now.getFullYear()) collected += Number(p.amount || 0); }
       });
-
       document.getElementById('statActiveContracts').textContent = appState.contracts.length;
-      document.getElementById('statDueSoon').textContent = dueSoonCount;
-      document.getElementById('statOverdue').textContent = overdueCount;
-      document.getElementById('statCollectedMonth').textContent = formatMoney(collectedThisMonth);
-
+      document.getElementById('statDueSoon').textContent = dueSoon;
+      document.getElementById('statOverdue').textContent = overdue;
+      document.getElementById('statCollectedMonth').textContent = formatMoney(collected);
       const badge = document.getElementById('badgeOverdue');
-      if (overdueCount > 0) { badge.textContent = overdueCount; badge.classList.remove('hidden'); }
-      else badge.classList.add('hidden');
+      badge.textContent = overdue; badge.classList.toggle('hidden', overdue === 0);
 
       const urgent = appState.payments.filter(p => !p.paid).sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 8);
-      const tbody = document.getElementById('dashboardAlertsBody');
-      if (!urgent.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-bold">لا توجد دفعات مستحقة أو متأخرة حالياً</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = urgent.map(p => {
-        const c = appState.contracts.find(x => x.id === p.contractId);
-        if (!c) return '';
+      document.getElementById('dashboardAlertsBody').innerHTML = urgent.length ? urgent.map(p => {
+        const c = appState.contracts.find(x => x.id === p.contractId); if (!c) return '';
         const st = getPaymentStatus(p);
-        const badgeHtml = st === 'overdue'
-          ? `<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold">متأخرة</span>`
-          : st === 'soon'
-          ? `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مستحقة قريباً</span>`
-          : `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] font-bold">قادمة</span>`;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="p-2.5 font-bold text-slate-900">#${c.contractNumber}</td>
-            <td class="p-2.5 font-semibold">${c.tenantName}</td>
-            <td class="p-2.5 text-slate-600">${c.district} - ${c.unitType}</td>
-            <td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td>
-            <td class="p-2.5 text-slate-600">${p.dueDate}</td>
-            <td class="p-2.5">${badgeHtml}</td>
-            <td class="p-2.5 text-center">
-              <div class="inline-flex gap-1.5">
-                <button onclick="openWhatsAppReminder('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">واتساب</button>
-                <button onclick="markPaymentPaid('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">سداد</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
+        const b = st === 'overdue' ? `<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold">متأخرة</span>` : st === 'soon' ? `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مستحقة قريباً</span>` : `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] font-bold">قادمة</span>`;
+        return `<tr class="hover:bg-slate-50"><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5 font-semibold">${c.tenantName}</td><td class="p-2.5 text-slate-600">${c.district} - ${c.unitType}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${b}</td><td class="p-2.5 text-center"><div class="inline-flex gap-1.5"><button onclick="openWhatsAppReminder('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">واتساب</button><button onclick="markPaymentPaid('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">سداد</button></div></td></tr>`;
+      }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-bold">لا توجد دفعات مستحقة أو متأخرة حالياً</td></tr>`;
     }
 
     function resetContractForm() {
-      document.getElementById('contractForm').reset();
-      document.getElementById('editingContractId').value = '';
+      document.getElementById('contractForm').reset(); document.getElementById('editingContractId').value = '';
       document.getElementById('contractFormTitle').textContent = 'إضافة عقد إيجار جديد';
-      document.getElementById('cStartDate').value = todayISO();
-      document.getElementById('cEndDate').value = addMonthsISO(todayISO(), 12);
-      tempContractImageBase64 = '';
-      document.getElementById('contractImagePreviewBox').innerHTML = 'لا توجد صورة مرفقة';
+      document.getElementById('cStartDate').value = todayISO(); document.getElementById('cEndDate').value = addMonthsISO(todayISO(), 12);
+      tempContractImageBase64 = ''; document.getElementById('contractImagePreviewBox').innerHTML = 'لا توجد صورة مرفقة';
     }
-
-    function previewContractImage(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        tempContractImageBase64 = e.target.result;
-        document.getElementById('contractImagePreviewBox').innerHTML = `<img src="${tempContractImageBase64}" class="w-full h-full object-cover" />`;
-      };
-      reader.readAsDataURL(file);
+    function previewContractImage(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { tempContractImageBase64 = ev.target.result; document.getElementById('contractImagePreviewBox').innerHTML = `<img src="${tempContractImageBase64}" class="w-full h-full object-cover" />`; }; r.readAsDataURL(f); }
+    function generatePaymentsForContract(c) {
+      const m = { monthly: { count: 12, step: 1 }, quarterly: { count: 4, step: 3 }, semiannual: { count: 2, step: 6 }, annual: { count: 1, step: 12 } }[c.cycle] || { count: 1, step: 12 };
+      const amt = Math.round((Number(c.rentAmount) / m.count) * 100) / 100;
+      return Array.from({ length: m.count }, (_, i) => ({ id: `p_${Date.now()}_${i}_${Math.random().toString(36).slice(2,6)}`, contractId: c.id, installmentNo: i + 1, amount: amt, dueDate: addMonthsISO(c.startDate, i * m.step), paid: false, paidDate: '' }));
     }
-
-    function generatePaymentsForContract(contract) {
-      const cycleMap = { monthly: { count: 12, step: 1 }, quarterly: { count: 4, step: 3 }, semiannual: { count: 2, step: 6 }, annual: { count: 1, step: 12 } };
-      const cfg = cycleMap[contract.cycle] || cycleMap.annual;
-      const amount = Math.round((Number(contract.rentAmount) / cfg.count) * 100) / 100;
-      return Array.from({ length: cfg.count }, (_, i) => ({
-        id: `p_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
-        contractId: contract.id, installmentNo: i + 1, amount,
-        dueDate: addMonthsISO(contract.startDate, i * cfg.step), paid: false, paidDate: ''
-      }));
-    }
-
     function handleSaveContract(e) {
-      e.preventDefault();
-      const editingId = document.getElementById('editingContractId').value;
-      if (!editingId && !isProActive() && appState.contracts.length >= DEMO_MAX_CONTRACTS) {
-        showToast(`وصلت للحد التجريبي (${DEMO_MAX_CONTRACTS} عقود). فعّل النسخة الأصلية.`, 'warning');
-        openLicenseModal();
-        return;
-      }
-      if (editingId && !isProActive()) {
-        showToast('تعديل العقود متاح في النسخة الأصلية المفعّلة', 'warning');
-        return;
-      }
-
+      e.preventDefault(); const editingId = document.getElementById('editingContractId').value;
+      if (!editingId && !isProActive() && appState.contracts.length >= DEMO_MAX_CONTRACTS) { showToast(`وصلت للحد التجريبي (${DEMO_MAX_CONTRACTS} عقود).`, 'warning'); openLicenseModal(); return; }
+      if (editingId && !isProActive()) { showToast('تعديل العقود متاح في النسخة الأصلية', 'warning'); return; }
       const existing = editingId ? appState.contracts.find(c => c.id === editingId) : null;
-      const contractData = {
-        id: editingId || `c_${Date.now()}`,
-        contractNumber: document.getElementById('cNumber').value.trim(),
-        unitType: document.getElementById('cUnitType').value,
-        district: document.getElementById('cDistrict').value.trim(),
-        rentAmount: Number(document.getElementById('cRentAmount').value),
-        ownerName: document.getElementById('cOwnerName').value.trim(),
-        ownerId: document.getElementById('cOwnerId').value.trim(),
-        ownerPhone: document.getElementById('cOwnerPhone').value.trim(),
-        tenantName: document.getElementById('cTenantName').value.trim(),
-        tenantId: document.getElementById('cTenantId').value.trim(),
-        tenantPhone: document.getElementById('cTenantPhone').value.trim(),
-        cycle: document.getElementById('cCycle').value,
-        startDate: document.getElementById('cStartDate').value,
-        endDate: document.getElementById('cEndDate').value,
-        location: document.getElementById('cLocation').value.trim(),
-        imageBase64: tempContractImageBase64 || (existing ? existing.imageBase64 : '')
-      };
-
-      if (editingId) {
-        const idx = appState.contracts.findIndex(c => c.id === editingId);
-        if (idx !== -1) appState.contracts[idx] = contractData;
-        showToast('تم تحديث بيانات العقد بنجاح');
-      } else {
-        appState.contracts.unshift(contractData);
-        const newPayments = generatePaymentsForContract(contractData);
-        appState.payments = [...newPayments, ...appState.payments];
-        showToast(`تم حفظ العقد وتوليد ${newPayments.length} دفعة تلقائياً`);
-      }
-
-      saveState(); resetContractForm(); renderDashboard(); switchTab('payments');
+      const data = { id: editingId || `c_${Date.now()}`, contractNumber: document.getElementById('cNumber').value.trim(), unitType: document.getElementById('cUnitType').value, district: document.getElementById('cDistrict').value.trim(), rentAmount: Number(document.getElementById('cRentAmount').value), ownerName: document.getElementById('cOwnerName').value.trim(), ownerId: document.getElementById('cOwnerId').value.trim(), ownerPhone: document.getElementById('cOwnerPhone').value.trim(), tenantName: document.getElementById('cTenantName').value.trim(), tenantId: document.getElementById('cTenantId').value.trim(), tenantPhone: document.getElementById('cTenantPhone').value.trim(), cycle: document.getElementById('cCycle').value, startDate: document.getElementById('cStartDate').value, endDate: document.getElementById('cEndDate').value, location: document.getElementById('cLocation').value.trim(), imageBase64: tempContractImageBase64 || (existing ? existing.imageBase64 : '') };
+      if (editingId) { const idx = appState.contracts.findIndex(c => c.id === editingId); if (idx !== -1) appState.contracts[idx] = data; showToast('تم تحديث العقد بنجاح'); }
+      else { appState.contracts.unshift(data); appState.payments = [...generatePaymentsForContract(data), ...appState.payments]; showToast('تم حفظ العقد وتوليد الدفعات'); }
+      saveState(); resetContractForm(); renderDashboard(); renderGuideStats(); switchTab('payments');
     }
-
-    function editContract(contractId) {
+    function editContract(id) {
       if (!isProActive()) { showToast('تعديل العقود متاح في النسخة الأصلية', 'warning'); return; }
-      const c = appState.contracts.find(x => x.id === contractId);
-      if (!c) return;
-      document.getElementById('editingContractId').value = c.id;
-      document.getElementById('contractFormTitle').textContent = `تعديل العقد #${c.contractNumber}`;
-      ['cNumber','cUnitType','cDistrict','cRentAmount','cOwnerName','cOwnerId','cOwnerPhone','cTenantName','cTenantId','cTenantPhone','cCycle','cStartDate','cEndDate','cLocation'].forEach(id => {
-        const map = { cNumber:'contractNumber', cUnitType:'unitType', cDistrict:'district', cRentAmount:'rentAmount', cOwnerName:'ownerName', cOwnerId:'ownerId', cOwnerPhone:'ownerPhone', cTenantName:'tenantName', cTenantId:'tenantId', cTenantPhone:'tenantPhone', cCycle:'cycle', cStartDate:'startDate', cEndDate:'endDate', cLocation:'location' };
-        document.getElementById(id).value = c[map[id]] || '';
-      });
-      tempContractImageBase64 = c.imageBase64 || '';
-      document.getElementById('contractImagePreviewBox').innerHTML = tempContractImageBase64 ? `<img src="${tempContractImageBase64}" class="w-full h-full object-cover" />` : 'لا توجد صورة مرفقة';
+      const c = appState.contracts.find(x => x.id === id); if (!c) return;
+      document.getElementById('editingContractId').value = c.id; document.getElementById('contractFormTitle').textContent = `تعديل العقد #${c.contractNumber}`;
+      const map = { cNumber:'contractNumber', cUnitType:'unitType', cDistrict:'district', cRentAmount:'rentAmount', cOwnerName:'ownerName', cOwnerId:'ownerId', cOwnerPhone:'ownerPhone', cTenantName:'tenantName', cTenantId:'tenantId', cTenantPhone:'tenantPhone', cCycle:'cycle', cStartDate:'startDate', cEndDate:'endDate', cLocation:'location' };
+      Object.entries(map).forEach(([k, v]) => document.getElementById(k).value = c[v] || '');
+      tempContractImageBase64 = c.imageBase64 || ''; document.getElementById('contractImagePreviewBox').innerHTML = tempContractImageBase64 ? `<img src="${tempContractImageBase64}" class="w-full h-full object-cover" />` : 'لا توجد صورة مرفقة';
       switchTab('contracts');
     }
+    function deleteContract(id) { if (!isProActive()) { showToast('حذف العقود متاح في النسخة الأصلية', 'warning'); return; } const c = appState.contracts.find(x => x.id === id); if (!c) return; pendingDeleteContractId = id; document.getElementById('deleteTenantName').textContent = `${c.tenantName} (عقد #${c.contractNumber})`; const m = document.getElementById('deleteConfirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeDeleteModal() { pendingDeleteContractId = null; const m = document.getElementById('deleteConfirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmDeleteContract() { if (!pendingDeleteContractId) return; appState.contracts = appState.contracts.filter(c => c.id !== pendingDeleteContractId); appState.payments = appState.payments.filter(p => p.contractId !== pendingDeleteContractId); saveState(); closeDeleteModal(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); showToast('تم حذف العقد', 'warning'); }
 
-    function deleteContract(contractId) {
-      if (!isProActive()) { showToast('حذف العقود متاح في النسخة الأصلية', 'warning'); return; }
-      const c = appState.contracts.find(x => x.id === contractId);
-      if (!c) return;
-      pendingDeleteContractId = contractId;
-      document.getElementById('deleteTenantName').textContent = `${c.tenantName} (عقد #${c.contractNumber})`;
-      const m = document.getElementById('deleteConfirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-
-    function closeDeleteModal() {
-      pendingDeleteContractId = null;
-      const m = document.getElementById('deleteConfirmModal'); m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    function confirmDeleteContract() {
-      if (!pendingDeleteContractId) return;
-      appState.contracts = appState.contracts.filter(c => c.id !== pendingDeleteContractId);
-      appState.payments = appState.payments.filter(p => p.contractId !== pendingDeleteContractId);
-      saveState(); closeDeleteModal(); renderDashboard(); renderPayments(); renderArchive();
-      showToast('تم حذف العقد والدفعات المرتبطة به نهائياً', 'warning');
-    }
-
-    function openPrintContract(contractId) {
-      if (!isProActive()) { showToast('طباعة العقود متاحة في النسخة الأصلية المفعّلة', 'warning'); return; }
-      const c = appState.contracts.find(x => x.id === contractId);
-      if (!c) return;
-      currentPrintContractId = contractId;
-      const s = appState.settings;
-      const logoHtml = s.logoBase64
-        ? `<img src="${s.logoBase64}" alt="شعار المكتب" class="w-16 h-16 object-contain rounded-lg border border-slate-200 p-1" />`
-        : `<div class="w-16 h-16 rounded-lg bg-teal-700 text-white flex items-center justify-center font-extrabold text-xl">ع</div>`;
+    function openPrintContract(id) {
+      if (!isProActive()) { showToast('طباعة العقود متاحة في النسخة الأصلية', 'warning'); return; }
+      const c = appState.contracts.find(x => x.id === id); if (!c) return; currentPrintContractId = id; const s = appState.settings;
+      const logoHtml = s.logoBase64 ? `<img src="${s.logoBase64}" class="w-16 h-16 object-contain rounded-lg border p-1" />` : `<div class="w-16 h-16 rounded-lg bg-teal-700 text-white flex items-center justify-center font-extrabold text-xl">ع</div>`;
       const termsHtml = String(s.contractTerms || DEFAULT_SETTINGS.contractTerms).split('\n').map(l => l.trim()).filter(Boolean).map(l => `<li>${l}</li>`).join('');
-
-      document.getElementById('printContractContent').innerHTML = `
-        <div class="border-2 border-slate-800 rounded-xl p-6 space-y-5">
-          <div class="text-center text-sm font-extrabold text-teal-900 bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-3">${s.contractHeading || DEFAULT_SETTINGS.contractHeading}</div>
-          <div class="flex items-center justify-between border-b-2 border-slate-800 pb-4">
-            <div class="flex items-center gap-3">${logoHtml}<div><h1 class="text-xl font-extrabold text-slate-900">${s.officeName}</h1><p class="text-xs text-slate-600 font-bold">${s.officeSubtitle}</p></div></div>
-            <div class="text-left text-xs space-y-1"><p><strong>رقم العقد:</strong> <span class="text-teal-800 font-extrabold">#${c.contractNumber}</span></p><p><strong>تاريخ الطباعة:</strong> ${todayISO()}</p></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="border border-slate-300 rounded-lg p-3 bg-slate-50 space-y-1"><h2 class="font-extrabold text-teal-800 border-b border-slate-200 pb-1 mb-2">الطرف الأول (المؤجر / المالك)</h2><p><strong>الاسم:</strong> ${c.ownerName}</p><p><strong>رقم الهوية:</strong> ${c.ownerId || 'غير مسجل'}</p><p><strong>رقم الجوال:</strong> ${c.ownerPhone || 'غير مسجل'}</p></div>
-            <div class="border border-slate-300 rounded-lg p-3 bg-slate-50 space-y-1"><h2 class="font-extrabold text-teal-800 border-b border-slate-200 pb-1 mb-2">الطرف الثاني (المستأجر)</h2><p><strong>الاسم:</strong> ${c.tenantName}</p><p><strong>رقم الهوية:</strong> ${c.tenantId || 'غير مسجل'}</p><p><strong>رقم الجوال:</strong> ${c.tenantPhone}</p></div>
-          </div>
-          <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm"><tbody>
-            <tr class="bg-slate-50"><td class="border border-slate-300 p-2 font-bold">نوع الوحدة</td><td class="border border-slate-300 p-2">${c.unitType}</td><td class="border border-slate-300 p-2 font-bold">الحي</td><td class="border border-slate-300 p-2">${c.district}</td></tr>
-            <tr><td class="border border-slate-300 p-2 font-bold">قيمة الإيجار</td><td class="border border-slate-300 p-2 font-extrabold text-teal-800">${formatMoney(c.rentAmount)} ر.س</td><td class="border border-slate-300 p-2 font-bold">دورة السداد</td><td class="border border-slate-300 p-2">${getCycleLabel(c.cycle)}</td></tr>
-            <tr class="bg-slate-50"><td class="border border-slate-300 p-2 font-bold">بداية العقد</td><td class="border border-slate-300 p-2">${c.startDate}</td><td class="border border-slate-300 p-2 font-bold">نهاية العقد</td><td class="border border-slate-300 p-2">${c.endDate}</td></tr>
-          </tbody></table>
-          <div class="text-xs leading-relaxed text-slate-700 border border-slate-200 rounded-lg p-3 bg-slate-50"><h3 class="font-extrabold text-slate-900 mb-1">الشروط والأحكام:</h3><ol class="list-decimal list-inside space-y-1">${termsHtml}</ol></div>
-          <p class="text-[11px] text-center text-slate-500 pt-2 border-t border-slate-200">${s.contractFooter || ''} • العلالي للبرمجة - تصميم محمد العلالي</p>
-        </div>
-      `;
+      document.getElementById('printContractContent').innerHTML = `<div class="border-2 border-slate-800 rounded-xl p-6 space-y-5"><div class="text-center text-sm font-extrabold text-teal-900 bg-slate-50 border rounded-lg py-1.5 px-3">${s.contractHeading}</div><div class="flex items-center justify-between border-b-2 border-slate-800 pb-4"><div class="flex items-center gap-3">${logoHtml}<div><h1 class="text-xl font-extrabold">${s.officeName}</h1><p class="text-xs text-slate-600 font-bold">${s.officeSubtitle}</p></div></div><div class="text-left text-xs space-y-1"><p><strong>رقم العقد:</strong> #${c.contractNumber}</p><p><strong>تاريخ الطباعة:</strong> ${todayISO()}</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm"><div class="border rounded-lg p-3 bg-slate-50"><h2 class="font-extrabold text-teal-800 border-b pb-1 mb-2">الطرف الأول (المالك)</h2><p><strong>الاسم:</strong> ${c.ownerName}</p><p><strong>الهوية:</strong> ${c.ownerId || 'غير مسجل'}</p><p><strong>الجوال:</strong> ${c.ownerPhone || 'غير مسجل'}</p></div><div class="border rounded-lg p-3 bg-slate-50"><h2 class="font-extrabold text-teal-800 border-b pb-1 mb-2">الطرف الثاني (المستأجر)</h2><p><strong>الاسم:</strong> ${c.tenantName}</p><p><strong>الهوية:</strong> ${c.tenantId || 'غير مسجل'}</p><p><strong>الجوال:</strong> ${c.tenantPhone}</p></div></div><table class="w-full border-collapse border text-xs sm:text-sm"><tbody><tr><td class="border p-2 font-bold">الوحدة</td><td class="border p-2">${c.unitType}</td><td class="border p-2 font-bold">الحي</td><td class="border p-2">${c.district}</td></tr><tr><td class="border p-2 font-bold">الإيجار</td><td class="border p-2 font-extrabold text-teal-800">${formatMoney(c.rentAmount)} ر.س</td><td class="border p-2 font-bold">الدورة</td><td class="border p-2">${getCycleLabel(c.cycle)}</td></tr><tr><td class="border p-2 font-bold">البداية</td><td class="border p-2">${c.startDate}</td><td class="border p-2 font-bold">النهاية</td><td class="border p-2">${c.endDate}</td></tr></tbody></table><div class="text-xs border rounded-lg p-3 bg-slate-50"><h3 class="font-extrabold mb-1">الشروط والأحكام:</h3><ol class="list-decimal list-inside space-y-1">${termsHtml}</ol></div><p class="text-[11px] text-center text-slate-500 pt-2 border-t">${s.contractFooter || ''} • العلالي للبرمجة - تصميم محمد العلالي</p></div>`;
       const m = document.getElementById('printContractModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
     function closePrintModal() { currentPrintContractId = null; const m = document.getElementById('printContractModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function setPaymentFilter(filter) {
-      currentPaymentFilter = filter;
-      ['all','overdue','soon','paid'].forEach(f => document.getElementById(`pf-${f}`).classList.toggle('active-tab', f === filter));
-      renderPayments();
-    }
-
-    function markPaymentPaid(paymentId) {
-      if (!isProActive()) { showToast('تأكيد السداد متاح في النسخة الأصلية', 'warning'); return; }
-      const p = appState.payments.find(x => x.id === paymentId);
-      if (!p) return;
-      p.paid = true; p.paidDate = todayISO();
-      saveState(); renderDashboard(); renderPayments(); showToast('تم تأكيد سداد الدفعة بنجاح');
-    }
-
+    function setPaymentFilter(f) { currentPaymentFilter = f; ['all','overdue','soon','paid'].forEach(x => document.getElementById(`pf-${x}`).classList.toggle('active-tab', x === f)); renderPayments(); }
+    function markPaymentPaid(id) { if (!isProActive()) return; const p = appState.payments.find(x => x.id === id); if (!p) return; p.paid = true; p.paidDate = todayISO(); saveState(); renderDashboard(); renderPayments(); showToast('تم تأكيد السداد'); }
     function renderPayments() {
       const pro = isProActive();
-      const tbody = document.getElementById('paymentsTableBody');
-      const filtered = appState.payments.filter(p => currentPaymentFilter === 'all' ? true : getPaymentStatus(p) === currentPaymentFilter).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-      if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-bold">لا توجد دفعات ضمن هذا الفلتر</td></tr>`; return; }
-
-      tbody.innerHTML = filtered.map(p => {
-        const c = appState.contracts.find(x => x.id === p.contractId);
-        if (!c) return '';
+      const list = appState.payments.filter(p => currentPaymentFilter === 'all' ? true : getPaymentStatus(p) === currentPaymentFilter).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      document.getElementById('paymentsTableBody').innerHTML = list.length ? list.map(p => {
+        const c = appState.contracts.find(x => x.id === p.contractId); if (!c) return '';
         const st = getPaymentStatus(p);
-        const statusBadge = st === 'paid' ? `<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مدفوع</span>` : st === 'overdue' ? `<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold">متأخر</span>` : st === 'soon' ? `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مستحق قريباً</span>` : `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] font-bold">قادم</span>`;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="p-2.5 font-bold">#${c.contractNumber}</td>
-            <td class="p-2.5"><div class="font-bold text-slate-800">${c.tenantName}</div><div class="text-[11px] text-slate-500">${c.tenantPhone}</div></td>
-            <td class="p-2.5 text-slate-600">دفعة ${p.installmentNo}</td>
-            <td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td>
-            <td class="p-2.5 text-slate-700">${p.dueDate}</td>
-            <td class="p-2.5">${statusBadge}</td>
-            <td class="p-2.5 text-center">${p.paid ? `<span class="text-[11px] text-emerald-700 font-bold">تم بتاريخ ${p.paidDate}</span>` : `<div class="inline-flex flex-wrap justify-center gap-1.5"><button onclick="markPaymentPaid('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">تأكيد السداد</button><button onclick="openWhatsAppReminder('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">تذكير واتساب</button></div>`}</td>
-          </tr>
-        `;
-      }).join('');
+        const badge = st === 'paid' ? `<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مدفوع</span>` : st === 'overdue' ? `<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-[11px] font-bold">متأخر</span>` : st === 'soon' ? `<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full text-[11px] font-bold">مستحق قريباً</span>` : `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[11px] font-bold">قادمة</span>`;
+        return `<tr class="hover:bg-slate-50"><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5"><div class="font-bold">${c.tenantName}</div><div class="text-[11px] text-slate-500">${c.tenantPhone}</div></td><td class="p-2.5">دفعة ${p.installmentNo}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${badge}</td><td class="p-2.5 text-center">${p.paid ? `<span class="text-[11px] text-emerald-700 font-bold">تم بتاريخ ${p.paidDate}</span>` : `<div class="inline-flex gap-1.5"><button onclick="markPaymentPaid('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">تأكيد السداد</button><button onclick="openWhatsAppReminder('${p.id}')" ${!pro ? 'disabled' : ''} class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">تذكير واتساب</button></div>`}</td></tr>`;
+      }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-bold">لا توجد دفعات ضمن هذا الفلتر</td></tr>`;
     }
 
     function renderArchive() {
       const pro = isProActive();
       const q = (document.getElementById('archiveSearchInput').value || '').trim().toLowerCase();
-      const grid = document.getElementById('archiveGrid');
-      const filtered = appState.contracts.filter(c => !q || c.contractNumber.toLowerCase().includes(q) || c.tenantName.toLowerCase().includes(q) || c.ownerName.toLowerCase().includes(q) || c.tenantPhone.includes(q) || c.district.toLowerCase().includes(q));
-      if (!filtered.length) { grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 font-bold">لا توجد عقود مطابقة للبحث</div>`; return; }
-
-      grid.innerHTML = filtered.map(c => {
+      const list = appState.contracts.filter(c => !q || [c.contractNumber, c.tenantName, c.ownerName, c.tenantPhone, c.district].some(v => String(v || '').toLowerCase().includes(q)));
+      document.getElementById('archiveGrid').innerHTML = list.length ? list.map(c => {
         const locUrl = getLocationUrl(c.location);
-        return `
-          <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm flex flex-col justify-between gap-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div><span class="inline-block bg-teal-50 text-teal-700 text-[11px] font-extrabold px-2 py-0.5 rounded-lg mb-1">عقد #${c.contractNumber}</span><h3 class="font-extrabold text-slate-900 text-sm">${c.tenantName}</h3><p class="text-xs text-slate-500">${c.unitType} • حي ${c.district}</p></div>
-              <div class="text-left"><p class="text-sm font-extrabold text-teal-700">${formatMoney(c.rentAmount)} ر.س</p><p class="text-[11px] text-slate-500">${getCycleLabel(c.cycle)}</p></div>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <button onclick="openContractDetails('${c.id}')" class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">التفاصيل</button>
-              <button onclick="openPrintContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">طباعة العقد</button>
-              ${locUrl ? `<a href="${locUrl}" target="_blank" class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold inline-block">خرائط قوقل</a>` : ''}
-              <button onclick="editContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-amber rounded-lg px-2.5 py-1 text-[11px] font-bold">تعديل</button>
-              <button onclick="deleteContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-danger rounded-lg px-2.5 py-1 text-[11px] font-bold">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+        return `<div class="rounded-2xl border bg-white p-3.5 shadow-sm flex flex-col justify-between gap-2.5"><div class="flex items-start justify-between gap-2"><div><span class="inline-block bg-teal-50 text-teal-700 text-[11px] font-extrabold px-2 py-0.5 rounded-lg mb-1">عقد #${c.contractNumber}</span><h3 class="font-extrabold text-sm">${c.tenantName}</h3><p class="text-xs text-slate-500">${c.unitType} • حي ${c.district}</p></div><div class="text-left"><p class="text-sm font-extrabold text-teal-700">${formatMoney(c.rentAmount)} ر.س</p><p class="text-[11px] text-slate-500">${getCycleLabel(c.cycle)}</p></div></div><div class="flex flex-wrap gap-1.5 pt-1"><button onclick="openContractDetails('${c.id}')" class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">التفاصيل</button><button onclick="openPrintContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-emerald rounded-lg px-2.5 py-1 text-[11px] font-bold">طباعة العقد</button>${locUrl ? `<a href="${locUrl}" target="_blank" class="btn-metallic rounded-lg px-2.5 py-1 text-[11px] font-bold">خرائط قوقل</a>` : ''}<button onclick="editContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-amber rounded-lg px-2.5 py-1 text-[11px] font-bold">تعديل</button><button onclick="deleteContract('${c.id}')" ${!pro ? 'disabled' : ''} class="btn-danger rounded-lg px-2.5 py-1 text-[11px] font-bold">حذف</button></div></div>`;
+      }).join('') : `<div class="col-span-full text-center py-8 text-slate-400 font-bold">لا توجد عقود مطابقة</div>`;
     }
 
-    function openContractDetails(contractId) {
-      const c = appState.contracts.find(x => x.id === contractId); if (!c) return;
-      document.getElementById('modalTitle').textContent = `تفاصيل العقد #${c.contractNumber}`;
-      document.getElementById('modalBody').innerHTML = `<div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200"><div><span class="text-slate-500">المستأجر:</span> <strong>${c.tenantName}</strong></div><div><span class="text-slate-500">الجوال:</span> <strong>${c.tenantPhone}</strong></div><div><span class="text-slate-500">المالك:</span> <strong>${c.ownerName}</strong></div><div><span class="text-slate-500">الإيجار:</span> <strong>${formatMoney(c.rentAmount)} ر.س</strong></div></div>`;
-      const m = document.getElementById('detailsModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-
+    function openContractDetails(id) { const c = appState.contracts.find(x => x.id === id); if (!c) return; document.getElementById('modalTitle').textContent = `تفاصيل العقد #${c.contractNumber}`; document.getElementById('modalBody').innerHTML = `<div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border"><div><span class="text-slate-500">المستأجر:</span> <strong>${c.tenantName}</strong></div><div><span class="text-slate-500">الجوال:</span> <strong>${c.tenantPhone}</strong></div><div><span class="text-slate-500">المالك:</span> <strong>${c.ownerName}</strong></div><div><span class="text-slate-500">الإيجار:</span> <strong>${formatMoney(c.rentAmount)} ر.س</strong></div></div>`; const m = document.getElementById('detailsModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeDetailsModal() { const m = document.getElementById('detailsModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { appState.settings.logoBase64 = ev.target.result; saveState(); applyBranding(); showToast('تم تحديث شعار المكتب'); }; r.readAsDataURL(f); }
-    function handleBgImageUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { appState.settings.bgImageBase64 = ev.target.result; saveState(); applyBranding(); showToast('تم تحديث صورة الخلفية'); }; r.readAsDataURL(f); }
-    function clearBgImage() { appState.settings.bgImageBase64 = ''; saveState(); applyBranding(); showToast('تم مسح صورة الخلفية'); }
-    function saveSettings() { appState.settings.officeName = document.getElementById('sOfficeName').value.trim() || DEFAULT_SETTINGS.officeName; appState.settings.officeSubtitle = document.getElementById('sOfficeSubtitle').value.trim() || DEFAULT_SETTINGS.officeSubtitle; appState.settings.bgColor = document.getElementById('sBgColor').value || '#0f172a'; appState.settings.whatsappTemplate = document.getElementById('sWhatsappTemplate').value || DEFAULT_SETTINGS.whatsappTemplate; saveState(); applyBranding(); showToast('تم حفظ الإعدادات بنجاح'); }
-    function clearDemoData() { if (!isProActive()) return; appState.contracts = []; appState.payments = []; saveState(); renderDashboard(); renderPayments(); renderArchive(); showToast('تم تفريغ جميع العقود والدفعات', 'warning'); }
-    function restoreDemoData() { const demo = buildDemoData(); appState.contracts = demo.contracts; appState.payments = demo.payments; saveState(); renderDashboard(); renderPayments(); renderArchive(); showToast('تم تحميل البيانات التجريبية بنجاح'); }
-    function exportBackupJSON() { if (!isProActive()) return; const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `ejar-backup-${todayISO()}.json`; a.click(); URL.revokeObjectURL(url); showToast('تم تصدير النسخة الاحتياطية'); }
-    function importBackupJSON(e) { if (!isProActive()) return; const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (!parsed.contracts || !parsed.payments) throw new Error(); appState = { settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }, contracts: parsed.contracts, payments: parsed.payments }; saveState(); applyBranding(); renderDashboard(); renderPayments(); renderArchive(); showToast('تمت استعادة النسخة الاحتياطية بنجاح'); } catch { showToast('ملف النسخة الاحتياطية غير صالح', 'error'); } }; r.readAsText(f); }
+    function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { appState.settings.logoBase64 = ev.target.result; saveState(); applyBranding(); showToast('تم تحديث الشعار'); }; r.readAsDataURL(f); }
+    function handleBgImageUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { appState.settings.bgImageBase64 = ev.target.result; saveState(); applyBranding(); showToast('تم تحديث الخلفية'); }; r.readAsDataURL(f); }
+    function clearBgImage() { appState.settings.bgImageBase64 = ''; saveState(); applyBranding(); showToast('تم مسح الخلفية'); }
+    function saveSettings() { appState.settings.officeName = document.getElementById('sOfficeName').value.trim() || DEFAULT_SETTINGS.officeName; appState.settings.officeSubtitle = document.getElementById('sOfficeSubtitle').value.trim() || DEFAULT_SETTINGS.officeSubtitle; appState.settings.bgColor = document.getElementById('sBgColor').value || '#0f172a'; appState.settings.whatsappTemplate = document.getElementById('sWhatsappTemplate').value || DEFAULT_SETTINGS.whatsappTemplate; saveState(); applyBranding(); showToast('تم حفظ الإعدادات'); }
+    function clearDemoData() { if (!isProActive()) return; appState.contracts = []; appState.payments = []; saveState(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); showToast('تم تفريغ البيانات', 'warning'); }
+    function restoreDemoData() { const demo = buildDemoData(); appState.contracts = demo.contracts; appState.payments = demo.payments; saveState(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); showToast('تم تحميل البيانات التجريبية'); }
+    async function exportBackupJSON() { if (!isProActive()) return; const ok = await saveJsonFile(`ejar-backup-${todayISO()}.json`, JSON.stringify(appState, null, 2)); if (ok) showToast('تم تصدير النسخة الاحتياطية'); }
+    function importBackupJSON(e) { if (!isProActive()) return; const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (!parsed.contracts || !parsed.payments) throw new Error(); appState = { settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }, contracts: parsed.contracts, payments: parsed.payments }; saveState(); applyBranding(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); showToast('تمت الاستعادة بنجاح'); } catch { showToast('ملف غير صالح', 'error'); } finally { e.target.value = ''; } }; r.readAsText(f); }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      applyBranding();
-      applyLicenseUI();
-      resetContractForm();
-      renderDashboard();
-      renderPayments();
-      renderArchive();
+      loadState(); applyBranding(); applyLicenseUI(); resetContractForm();
+      renderDashboard(); renderPayments(); renderArchive(); renderGuideStats();
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
   </script>
 </body>
 </html>
