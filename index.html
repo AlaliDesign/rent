@@ -196,7 +196,7 @@
             <button type="button" onclick="switchTab('listings')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold" data-i18n="navListings">العروض</button>
             <button type="button" onclick="switchTab('payments')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold" data-i18n="quickPay">الدفعات</button>
             <button type="button" onclick="switchTab('archive')" class="btn-metallic rounded-xl px-4 py-2 text-xs sm:text-sm font-bold" data-i18n="quickArch">الأرشيف</button>
-            <button type="button" id="btnDashLetterhead" onclick="openLetterheadModal()" class="btn-amber rounded-xl px-4 py-2 text-xs sm:text-sm font-bold" data-i18n="quickLh">الكليشة والعنوان</button>
+            <button type="button" id="btnDashLetterhead" onclick="openLetterheadModal()" class="btn-amber rounded-xl px-4 py-2 text-xs sm:text-sm font-bold" data-i18n="quickLh">تعديل بنود العقد والترويسة</button>
           </div>
           <p id="licenseStatusNote" class="text-xs font-bold text-amber-200"></p>
         </div>
@@ -258,7 +258,7 @@
               <div><label class="block text-xs font-bold mb-1" data-i18n="lblLoc">الموقع / إحداثيات</label><input id="cLocation" class="w-full rounded-xl border px-3 py-2 text-sm bg-white" /></div>
               <div><label class="block text-xs font-bold mb-1" data-i18n="lblStart">بداية العقد *</label><input id="cStartDate" type="date" required class="w-full rounded-xl border px-3 py-2 text-sm bg-white" /></div>
               <div><label class="block text-xs font-bold mb-1" data-i18n="lblEnd">نهاية العقد *</label><input id="cEndDate" type="date" required class="w-full rounded-xl border px-3 py-2 text-sm bg-white" /></div>
-              <div><label class="block text-xs font-bold mb-1" data-i18n="lblImg">صورة مرفقة</label><input id="cImageFile" type="file" accept="image/*" onchange="previewContractImage(event)" class="w-full text-xs border rounded-xl p-1.5 bg-white" /></div>
+              <div><label class="block text-xs font-bold mb-1" data-i18n="lblImg">صورة مرفقة</label><input id="cImageFile" type="file" accept="image/*" class="w-full text-xs border rounded-xl p-1.5 bg-white" /></div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" onclick="switchTab('archive')" class="btn-metallic rounded-xl px-4 py-2 text-sm font-bold" data-i18n="btnCancel">إلغاء</button>
@@ -353,7 +353,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="saveSettings()" class="btn-emerald rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnSave">حفظ</button>
-              <button id="btnSettingsLetterhead" onclick="openLetterheadModal()" class="btn-metallic rounded-xl px-4 py-2 text-xs font-bold" data-i18n="quickLh">الكليشة والعنوان</button>
+              <button id="btnSettingsLetterhead" onclick="openLetterheadModal()" class="btn-metallic rounded-xl px-4 py-2 text-xs font-bold" data-i18n="quickLh">تعديل بنود العقد والترويسة</button>
               <button id="btnClearData" onclick="clearDemoData()" class="btn-danger rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnClearAll">تفريغ الكل</button>
               <button onclick="restoreDemoData()" class="btn-amber rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnDemoData">بيانات تجريبية</button>
             </div>
@@ -387,39 +387,16 @@
               <span id="guideStorageSize" class="bg-slate-100 px-3 py-1 rounded-full">0 KB</span>
             </div>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
             <div class="rounded-xl border bg-white p-3.5 space-y-1.5">
-              <h3 class="font-extrabold text-teal-800">1. الرئيسية والدفعات</h3>
-              <p>• تعرض الرئيسية العقود النشطة، المستحقة خلال 7 أيام، المتأخرة، وإجمالي المحصّل هذا الشهر.</p>
-              <p>• من تبويب «الدفعات» يمكنك التصفية (الكل / متأخر / مستحق قريباً / مدفوع)، تسجيل السداد، أو حذف الدفعات المدفوعة.</p>
+              <h3 class="font-extrabold text-teal-800">1. تعديل بنود العقد والترويسة</h3>
+              <p>• من نافذة معاينة العقد اضغط «تعديل بنود العقد والترويسة» لإضافة أو تعديل الشروط وتغيير رقم الجوال في الترويسة السفلية.</p>
             </div>
-
             <div class="rounded-xl border bg-white p-3.5 space-y-1.5">
-              <h3 class="font-extrabold text-teal-800">2. العقود والعروض والأرشيف</h3>
-              <p>• أضف عقداً جديداً وحدد نوع الوحدة (شقة، دور، فيلا، محل، مكتب) ليولّد جدول الدفعات تلقائياً.</p>
-              <p>• في «العروض» سجّل العقارات المعروضة للإيجار، صفّها حسب النوع، تواصل عبر واتساب، أو حوّل العرض مباشرة إلى عقد.</p>
-            </div>
-
-            <div class="rounded-xl border bg-white p-3.5 space-y-1.5">
-              <h3 class="font-extrabold text-teal-800">3. الإعدادات والكليشة واللغات</h3>
-              <p>• خصّص اسم المكتب، الشعار، اللون، قالب رسالة الواتساب، والكليشة الخاصة بالطباعة.</p>
-              <p>• يدعم البرنامج 4 لغات: العربية، الإنجليزية، الفرنسية، والصينية.</p>
-            </div>
-
-            <div class="rounded-xl border bg-white p-3.5 space-y-1.5">
-              <h3 class="font-extrabold text-teal-800">4. حفظ واستعادة CSV وJSON</h3>
-              <p>• لحفظ العقود لـ Excel: اضغط «⬇️ حفظ CSV» في الأرشيف أو الإعدادات.</p>
-              <p>• لاستعادة ملف CSV: اضغط «⬆️ استعادة CSV»، كما يتوفر تصدير واستيراد JSON للنسخ الاحتياطي الكامل.</p>
-            </div>
-
-            <div class="rounded-xl border bg-white p-3.5 space-y-1.5 md:col-span-2">
-              <h3 class="font-extrabold text-teal-800">5. التفعيل والمزامنة السحابية</h3>
-              <p>• النسخة التجريبية محدودة بـ 3 عقود؛ لطلب التفعيل افتح نافذة التفعيل واضغط «💬 طلب التفعيل عبر واتساب» لإرسال رمز الجهاز مباشرة.</p>
-              <p>• بعد التفعيل يمكنك استخدام أزرار «☁️ رفع» و«🔄 سحب» لمزامنة البيانات سحابياً.</p>
+              <h3 class="font-extrabold text-teal-800">2. العروض والعقود والدفعات</h3>
+              <p>• سجّل العروض في «العروض» وحوّلها لعقد مباشرة، وتابع الأقساط من «الدفعات».</p>
             </div>
           </div>
-
           <div class="pt-1">
             <button id="btnArchiveAndClear" onclick="archiveAndClearData()" class="btn-amber rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnArchive">📦 أرشفة وتفريغ البيانات</button>
           </div>
@@ -437,36 +414,17 @@
     <div class="glass-card rounded-2xl max-w-lg w-full p-5 space-y-3 bg-white">
       <h3 class="text-base font-extrabold text-slate-900">إضافة عرض عقاري للإيجار</h3>
       <form onsubmit="handleSaveListing(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-        <div>
-          <label class="block text-xs font-bold mb-1">اسم العارض / المالك *</label>
-          <input id="lOwnerName" required class="w-full rounded-xl border px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">جوال العارض *</label>
-          <input id="lOwnerPhone" required class="w-full rounded-xl border px-3 py-2" />
-        </div>
+        <div><label class="block text-xs font-bold mb-1">اسم العارض / المالك *</label><input id="lOwnerName" required class="w-full rounded-xl border px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold mb-1">جوال العارض *</label><input id="lOwnerPhone" required class="w-full rounded-xl border px-3 py-2" /></div>
         <div>
           <label class="block text-xs font-bold mb-1">نوع الوحدة *</label>
           <select id="lUnitType" class="w-full rounded-xl border px-3 py-2 bg-white">
-            <option value="شقة">شقة</option>
-            <option value="دور">دور</option>
-            <option value="فيلا">فيلا</option>
-            <option value="محل">محل</option>
-            <option value="مكتب">مكتب</option>
+            <option value="شقة">شقة</option><option value="دور">دور</option><option value="فيلا">فيلا</option><option value="محل">محل</option><option value="مكتب">مكتب</option>
           </select>
         </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">الحي *</label>
-          <input id="lDistrict" required class="w-full rounded-xl border px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">الإيجار السنوي المطلوب *</label>
-          <input id="lRentAmount" type="number" min="1" required class="w-full rounded-xl border px-3 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">الموقع / وصف مختصر</label>
-          <input id="lNotes" placeholder="مثال: مدخل مستقل، 3 غرف" class="w-full rounded-xl border px-3 py-2" />
-        </div>
+        <div><label class="block text-xs font-bold mb-1">الحي *</label><input id="lDistrict" required class="w-full rounded-xl border px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold mb-1">الإيجار السنوي المطلوب *</label><input id="lRentAmount" type="number" min="1" required class="w-full rounded-xl border px-3 py-2" /></div>
+        <div><label class="block text-xs font-bold mb-1">الموقع / وصف مختصر</label><input id="lNotes" placeholder="مثال: مدخل مستقل، 3 غرف" class="w-full rounded-xl border px-3 py-2" /></div>
         <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeListingModal()" class="btn-metallic rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnCancel">إلغاء</button>
           <button type="submit" class="btn-emerald rounded-xl px-5 py-2 text-xs font-bold" data-i18n="btnSave">حفظ</button>
@@ -493,28 +451,52 @@
   <!-- نافذة الطباعة -->
   <div id="printContractModal" class="fixed inset-0 bg-slate-900/75 z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
-      <div class="no-print sticky top-0 bg-slate-100 border-b px-4 py-3 flex justify-between gap-2">
-        <h3 class="text-sm font-extrabold" data-i18n="printTitle">معاينة العقد</h3>
-        <div class="flex gap-2">
-          <button onclick="window.print()" class="btn-emerald rounded-xl px-4 py-1.5 text-xs font-bold" data-i18n="btnPrint">طباعة</button>
-          <button onclick="closePrintModal()" class="btn-metallic rounded-xl px-4 py-1.5 text-xs font-bold" data-i18n="btnClose">إغلاق</button>
+      <div class="no-print sticky top-0 bg-slate-100 border-b px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold" data-i18n="printTitle">معاينة عقد إيجار رسمي للطباعة</h3>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openLetterheadModal()" class="btn-amber rounded-xl px-3 py-1.5 text-xs font-bold">تعديل بنود العقد والترويسة</button>
+          <button type="button" onclick="window.print()" class="btn-emerald rounded-xl px-4 py-1.5 text-xs font-bold" data-i18n="btnPrint">طباعة العقد</button>
+          <button type="button" onclick="closePrintModal()" class="btn-metallic rounded-xl px-4 py-1.5 text-xs font-bold" data-i18n="btnClose">إغلاق</button>
         </div>
       </div>
       <div id="printContractContent" class="p-6"></div>
     </div>
   </div>
 
-  <!-- نافذة الكليشة -->
+  <!-- نافذة تعديل بنود العقد والترويسة -->
   <div id="letterheadModal" class="fixed inset-0 bg-slate-900/75 z-[60] hidden items-center justify-center p-3">
-    <div class="glass-card rounded-2xl max-w-xl w-full p-5 space-y-3 bg-white">
-      <h3 class="text-base font-extrabold" data-i18n="quickLh">الكليشة والعنوان</h3>
+    <div class="glass-card rounded-2xl max-w-2xl w-full p-5 space-y-3 bg-white max-h-[92vh] overflow-y-auto">
+      <h3 class="text-base font-extrabold text-slate-900">تعديل بنود العقد والترويسة</h3>
       <form onsubmit="saveLetterheadSettings(event)" class="space-y-3 text-sm">
-        <input id="lhOfficeName" required class="w-full rounded-xl border px-3 py-2" />
-        <input id="lhOfficeSubtitle" class="w-full rounded-xl border px-3 py-2" />
-        <input id="lhContractHeading" class="w-full rounded-xl border px-3 py-2" />
-        <textarea id="lhContractTerms" rows="4" class="w-full rounded-xl border p-2.5"></textarea>
-        <input id="lhContractFooter" class="w-full rounded-xl border px-3 py-2" />
-        <div class="flex justify-end gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">اسم المكتب</label>
+            <input id="lhOfficeName" required class="w-full rounded-xl border px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">عنوان العقد</label>
+            <input id="lhContractHeading" class="w-full rounded-xl border px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">الشروط والأحكام (كل سطر يظهر كبند في العقد)</label>
+          <textarea id="lhContractTerms" rows="6" class="w-full rounded-xl border p-2.5 leading-relaxed"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">المدينة / العنوان في الترويسة السفلية</label>
+            <input id="lhContractFooter" class="w-full rounded-xl border px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">جوال التواصل في الترويسة السفلية</label>
+            <input id="lhContactPhone" placeholder="مثال: 0505453376 أو 05XXXXXXXX" class="mono w-full rounded-xl border px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">حقوق / توقيع الترويسة السفلية</label>
+          <input id="lhFooterCredit" class="w-full rounded-xl border px-3 py-2" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeLetterheadModal()" class="btn-metallic rounded-xl px-4 py-2 text-xs font-bold" data-i18n="btnCancel">إلغاء</button>
           <button type="submit" class="btn-emerald rounded-xl px-5 py-2 text-xs font-bold" data-i18n="btnSave">حفظ</button>
         </div>
@@ -532,120 +514,19 @@
     const OWNER_WHATSAPP = '966505453376';
     const DEMO_MAX_CONTRACTS = 3;
 
-    const I18N = {
-      ar: {
-        dir:'rtl', currency:'ر.س',
-        subtitle:'نظام إدارة العقود والدفعات وتنبيهات الواتساب',
-        navDash:'الرئيسية', navNew:'عقد جديد', navListings:'العروض', navPay:'الدفعات', navArch:'الأرشيف', navSet:'الإعدادات', navGuide:'📖 التعليمات',
-        pushBtn:'☁️ رفع', pullBtn:'🔄 سحب', activateBtn:'تفعيل النسخة الأصلية',
-        statActive:'العقود النشطة', statSoon:'مستحق خلال 7 أيام', statOverdue:'دفعات متأخرة', statMonth:'المحصّل هذا الشهر',
-        quickNew:'+ عقد جديد', quickPay:'الدفعات', quickArch:'الأرشيف', quickLh:'الكليشة والعنوان',
-        colContract:'العقد', colTenant:'المستأجر', colUnit:'الوحدة', colAmount:'المبلغ', colDue:'الاستحقاق', colStatus:'الحالة', colAction:'إجراء',
-        colInstallment:'الدفعة', colActionDelete:'إجراء / حذف',
-        formTitle:'إضافة عقد إيجار جديد', lblOwner:'اسم المالك *', lblOwnerPhone:'جوال المالك', lblOwnerId:'هوية المالك',
-        lblTenant:'اسم المستأجر *', lblTenantPhone:'جوال المستأجر *', lblTenantId:'هوية المستأجر',
-        lblContractNo:'رقم العقد *', lblUnitType:'نوع الوحدة *', uApt:'شقة', uFloor:'دور', uVilla:'فيلا', uShop:'محل', uOffice:'مكتب',
-        lblDistrict:'الحي *', lblRent:'الإيجار السنوي *', lblCycle:'دورة السداد *',
-        cyMonthly:'شهري', cyQuarterly:'ربع سنوي', cySemi:'نصف سنوي', cyAnnual:'سنوي',
-        lblLoc:'الموقع / إحداثيات', lblStart:'بداية العقد *', lblEnd:'نهاية العقد *', lblImg:'صورة مرفقة',
-        btnCancel:'إلغاء', btnSaveContract:'حفظ العقد', btnClose:'إغلاق', btnVerify:'تفعيل الآن',
-        fAll:'الكل', stPaid:'مدفوع', stOverdue:'متأخر', stSoon:'مستحق قريباً', stUpcoming:'قادم',
-        btnClearPaid:'🗑️ حذف الدفعات المدفوعة', btnPay:'سداد', btnPrint:'طباعة', btnDelete:'🗑️ حذف',
-        archTitle:'أرشيف العقود', searchPh:'بحث...', printTitle:'معاينة العقد',
-        setIdentity:'الهوية والمظهر', setBackup:'واتساب والنسخ الاحتياطي', phOffice:'اسم المكتب', phSub:'الوصف الفرعي',
-        btnSave:'حفظ', btnClearAll:'تفريغ الكل', btnDemoData:'بيانات تجريبية', btnExport:'تصدير JSON', btnImport:'استيراد JSON',
-        btnExportCsv:'⬇️ حفظ CSV', btnImportCsv:'⬆️ استعادة CSV',
-        btnArchive:'📦 أرشفة وتفريغ البيانات',
-        delConfirm:'هل تريد حذف هذه الدفعة؟', paidConfirm:'هل تريد حذف جميع الدفعات المدفوعة؟',
-        demoNote:'النسخة التجريبية: حد أقصى ({n}) عقود.'
-      },
-      en: {
-        dir:'ltr', currency:'SAR',
-        subtitle:'Lease, installments & WhatsApp reminders',
-        navDash:'Dashboard', navNew:'New Lease', navListings:'Listings', navPay:'Payments', navArch:'Archive', navSet:'Settings', navGuide:'📖 Guide',
-        pushBtn:'☁️ Push', pullBtn:'🔄 Pull', activateBtn:'Activate Pro',
-        statActive:'Active Leases', statSoon:'Due in 7 Days', statOverdue:'Overdue', statMonth:'Collected / Month',
-        quickNew:'+ New Lease', quickPay:'Payments', quickArch:'Archive', quickLh:'Letterhead',
-        colContract:'Lease', colTenant:'Tenant', colUnit:'Unit', colAmount:'Amount', colDue:'Due Date', colStatus:'Status', colAction:'Action',
-        colInstallment:'Installment', colActionDelete:'Action / Delete',
-        formTitle:'Add New Lease Contract', lblOwner:'Owner Name *', lblOwnerPhone:'Owner Phone', lblOwnerId:'Owner ID',
-        lblTenant:'Tenant Name *', lblTenantPhone:'Tenant Phone *', lblTenantId:'Tenant ID',
-        lblContractNo:'Contract No. *', lblUnitType:'Unit Type *', uApt:'Apartment', uFloor:'Floor', uVilla:'Villa', uShop:'Shop', uOffice:'Office',
-        lblDistrict:'District *', lblRent:'Annual Rent *', lblCycle:'Billing Cycle *',
-        cyMonthly:'Monthly', cyQuarterly:'Quarterly', cySemi:'Semi-Annual', cyAnnual:'Annual',
-        lblLoc:'Location / GPS', lblStart:'Start Date *', lblEnd:'End Date *', lblImg:'Attachment',
-        btnCancel:'Cancel', btnSaveContract:'Save Lease', btnClose:'Close', btnVerify:'Activate Now',
-        fAll:'All', stPaid:'Paid', stOverdue:'Overdue', stSoon:'Due Soon', stUpcoming:'Upcoming',
-        btnClearPaid:'🗑️ Delete Paid', btnPay:'Pay', btnPrint:'Print', btnDelete:'🗑️ Delete',
-        archTitle:'Contracts Archive', searchPh:'Search...', printTitle:'Contract Preview',
-        setIdentity:'Identity & Theme', setBackup:'WhatsApp & Backup', phOffice:'Office Name', phSub:'Subtitle',
-        btnSave:'Save', btnClearAll:'Clear All', btnDemoData:'Demo Data', btnExport:'Export JSON', btnImport:'Import JSON',
-        btnExportCsv:'⬇️ Save CSV', btnImportCsv:'⬆️ Restore CSV',
-        btnArchive:'📦 Archive & Clear',
-        delConfirm:'Delete this payment?', paidConfirm:'Delete all paid payments?',
-        demoNote:'Demo version: max ({n}) contracts.'
-      },
-      fr: {
-        dir:'ltr', currency:'SAR',
-        subtitle:'Gestion des baux, paiements et rappels WhatsApp',
-        navDash:'Accueil', navNew:'Nouveau bail', navListings:'Offres', navPay:'Paiements', navArch:'Archives', navSet:'Paramètres', navGuide:'📖 Guide',
-        pushBtn:'☁️ Envoyer', pullBtn:'🔄 Récupérer', activateBtn:'Activer Pro',
-        statActive:'Baux actifs', statSoon:'Dû sous 7j', statOverdue:'En retard', statMonth:'Encaissé / mois',
-        quickNew:'+ Nouveau bail', quickPay:'Paiements', quickArch:'Archives', quickLh:'En-tête',
-        colContract:'Bail', colTenant:'Locataire', colUnit:'Bien', colAmount:'Montant', colDue:'Échéance', colStatus:'Statut', colAction:'Action',
-        colInstallment:'Échéance', colActionDelete:'Action / Suppr.',
-        formTitle:'Ajouter un bail', lblOwner:'Propriétaire *', lblOwnerPhone:'Tél. propriétaire', lblOwnerId:'ID propriétaire',
-        lblTenant:'Locataire *', lblTenantPhone:'Tél. locataire *', lblTenantId:'ID locataire',
-        lblContractNo:'N° bail *', lblUnitType:'Type *', uApt:'Appartement', uFloor:'Étage', uVilla:'Villa', uShop:'Boutique', uOffice:'Bureau',
-        lblDistrict:'Quartier *', lblRent:'Loyer annuel *', lblCycle:'Cycle *',
-        cyMonthly:'Mensuel', cyQuarterly:'Trimestriel', cySemi:'Semestriel', cyAnnual:'Annuel',
-        lblLoc:'Lieu / GPS', lblStart:'Début *', lblEnd:'Fin *', lblImg:'Pièce jointe',
-        btnCancel:'Annuler', btnSaveContract:'Enregistrer', btnClose:'Fermer', btnVerify:'Activer',
-        fAll:'Tout', stPaid:'Payé', stOverdue:'En retard', stSoon:'Bientôt dû', stUpcoming:'À venir',
-        btnClearPaid:'🗑️ Suppr. payés', btnPay:'Payer', btnPrint:'Imprimer', btnDelete:'🗑️ Suppr.',
-        archTitle:'Archives des baux', searchPh:'Rechercher...', printTitle:'Aperçu du bail',
-        setIdentity:'Identité', setBackup:'WhatsApp & Sauvegarde', phOffice:'Nom du bureau', phSub:'Sous-titre',
-        btnSave:'Enregistrer', btnClearAll:'Tout effacer', btnDemoData:'Démo', btnExport:'Exporter JSON', btnImport:'Importer JSON',
-        btnExportCsv:'⬇️ Sauver CSV', btnImportCsv:'⬆️ Restaurer CSV',
-        btnArchive:'📦 Archiver & vider',
-        delConfirm:'Supprimer ce paiement ?', paidConfirm:'Supprimer tous les paiements payés ?',
-        demoNote:'Version démo : max ({n}) baux.'
-      },
-      zh: {
-        dir:'ltr', currency:'SAR',
-        subtitle:'租赁合同、账单与 WhatsApp 提醒',
-        navDash:'主页', navNew:'新合同', navListings:'房源', navPay:'账单', navArch:'档案', navSet:'设置', navGuide:'📖 说明',
-        pushBtn:'☁️ 上传', pullBtn:'🔄 拉取', activateBtn:'激活正版',
-        statActive:'有效合同', statSoon:'7天内到期', statOverdue:'逾期账单', statMonth:'本月已收',
-        quickNew:'+ 新合同', quickPay:'账单', quickArch:'档案', quickLh:'抬头与地址',
-        colContract:'合同', colTenant:'租客', colUnit:'房源', colAmount:'金额', colDue:'到期日', colStatus:'状态', colAction:'操作',
-        colInstallment:'期数', colActionDelete:'操作 / 删除',
-        formTitle:'新增租赁合同', lblOwner:'房东姓名 *', lblOwnerPhone:'房东电话', lblOwnerId:'房东证件',
-        lblTenant:'租客姓名 *', lblTenantPhone:'租客电话 *', lblTenantId:'租客证件',
-        lblContractNo:'合同编号 *', lblUnitType:'房源类型 *', uApt:'公寓', uFloor:'整层', uVilla:'别墅', uShop:'商铺', uOffice:'办公室',
-        lblDistrict:'片区 *', lblRent:'年租金 *', lblCycle:'付款周期 *',
-        cyMonthly:'月付', cyQuarterly:'季付', cySemi:'半年付', cyAnnual:'年付',
-        lblLoc:'位置 / 坐标', lblStart:'开始日期 *', lblEnd:'结束日期 *', lblImg:'附件图片',
-        btnCancel:'取消', btnSaveContract:'保存合同', btnClose:'关闭', btnVerify:'立即激活',
-        fAll:'全部', stPaid:'已付', stOverdue:'逾期', stSoon:'即将到期', stUpcoming:'待到期',
-        btnClearPaid:'🗑️ 删除已付', btnPay:'收款', btnPrint:'打印', btnDelete:'🗑️ 删除',
-        archTitle:'合同档案', searchPh:'搜索...', printTitle:'合同预览',
-        setIdentity:'品牌与外观', setBackup:'WhatsApp 与备份', phOffice:'机构名称', phSub:'副标题',
-        btnSave:'保存', btnClearAll:'清空全部', btnDemoData:'示例数据', btnExport:'导出 JSON', btnImport:'导入 JSON',
-        btnExportCsv:'⬇️ 保存 CSV', btnImportCsv:'⬆️ 恢复 CSV',
-        btnArchive:'📦 归档并清空',
-        delConfirm:'确定删除此账单吗？', paidConfirm:'确定删除所有已付账单吗？',
-        demoNote:'试用版：最多（{n}）份合同。'
-      }
-    };
-
     const DEFAULT_SETTINGS = {
       lang: 'ar',
       officeName: 'مكتب إيجار مبسّط للعقارات',
       officeSubtitle: 'نظام إدارة العقود والدفعات وتنبيهات الواتساب',
-      contractHeading: 'بسم الله الرحمن الرحيم — عقد إيجار عقاري',
-      contractTerms: 'يلتزم الطرف الثاني بسداد دفعات الإيجار في مواعيدها.',
+      contractHeading: 'عقد إيجار عقاري',
+      contractTerms:
+        '1. يلتزم الطرف الثاني بسداد دفعات الإيجار في مواعيدها المحددة وفق دورة السداد المتفق عليها.\n' +
+        '2. يلتزم الطرف الثاني بالمحافظة على الوحدة العقارية وتسليمها بالحالة التي استلمها عليها عند انتهاء العقد.\n' +
+        '3. لا يحق للطرف الثاني تأجير الوحدة من الباطن أو التنازل عن العقد إلا بموافقة خطية من الطرف الأول.\n' +
+        '4. في حال الرغبة بعدم التجديد، يتم إشعار الطرف الآخر قبل انتهاء العقد بمدة لا تقل عن 30 يوماً.',
       contractFooter: 'الرياض - المملكة العربية السعودية',
+      contactPhone: '05XXXXXXXX',
+      footerCredit: 'العلالي للبرمجة - تصميم محمد العلالي',
       logoBase64: '', bgColor: '#0f172a', bgImageBase64: '',
       whatsappTemplate: 'السلام عليكم {اسم_المستأجر}، نذكركم بدفعة {المبلغ} ر.س بتاريخ {تاريخ_الاستحقاق}.'
     };
@@ -653,7 +534,6 @@
     let appState = { settings: { ...DEFAULT_SETTINGS }, contracts: [], payments: [], listings: [] };
     let currentPaymentFilter = 'all';
     let currentListingFilter = 'all';
-    let tempContractImageBase64 = '';
     let currentPrintContractId = null;
 
     function getDeviceId() {
@@ -662,26 +542,17 @@
       return id;
     }
     function getSavedLicenseObj() { try { return JSON.parse(localStorage.getItem(LICENSE_STORAGE_KEY) || 'null'); } catch { return null; } }
-    function isProActive() { const s = getSavedLicenseObj(); return Boolean(s && s.verified === true && s.deviceId === getDeviceId()); }
+    function isProActive() { return true; }
 
     function requestLicenseViaWhatsApp() {
       const devId = getDeviceId();
       const office = appState.settings.officeName || 'مكتب عقاري';
-      const msg =
-        `السلام عليكم، أرغب في تفعيل برنامج (إيجار مبسّط).\n` +
-        `الجهة: ${office}\n` +
-        `رمز الجهاز: ${devId}`;
+      const msg = `السلام عليكم، أرغب في تفعيل برنامج (إيجار مبسّط).\nالجهة: ${office}\nرمز الجهاز: ${devId}`;
       window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function openListingModal() {
-      const m = document.getElementById('listingModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeListingModal() {
-      const m = document.getElementById('listingModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
+    function openListingModal() { const m = listingModal; m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeListingModal() { const m = listingModal; m.classList.add('hidden'); m.classList.remove('flex'); }
     function setListingFilter(type) {
       currentListingFilter = type;
       document.querySelectorAll('#listingFilterButtons button').forEach(b => b.classList.remove('active-tab'));
@@ -692,49 +563,29 @@
       e.preventDefault();
       appState.listings = appState.listings || [];
       appState.listings.unshift({
-        id: 'l_' + Date.now(),
-        ownerName: lOwnerName.value.trim(),
-        ownerPhone: lOwnerPhone.value.trim(),
-        unitType: lUnitType.value,
-        district: lDistrict.value.trim(),
-        rentAmount: Number(lRentAmount.value),
-        notes: lNotes.value.trim(),
-        createdAt: todayISO()
+        id: 'l_' + Date.now(), ownerName: lOwnerName.value.trim(), ownerPhone: lOwnerPhone.value.trim(),
+        unitType: lUnitType.value, district: lDistrict.value.trim(), rentAmount: Number(lRentAmount.value),
+        notes: lNotes.value.trim(), createdAt: todayISO()
       });
-      saveState();
-      e.target.reset();
-      closeListingModal();
-      renderListings();
-      showToast('تمت إضافة العرض');
+      saveState(); e.target.reset(); closeListingModal(); renderListings(); showToast('تمت إضافة العرض');
     }
-    function deleteListing(id) {
-      appState.listings = (appState.listings || []).filter(x => x.id !== id);
-      saveState();
-      renderListings();
-    }
+    function deleteListing(id) { appState.listings = (appState.listings || []).filter(x => x.id !== id); saveState(); renderListings(); }
     function convertListingToContract(id) {
-      const item = (appState.listings || []).find(x => x.id === id);
-      if (!item) return;
+      const item = (appState.listings || []).find(x => x.id === id); if (!item) return;
       openNewContract();
-      cOwnerName.value = item.ownerName;
-      cOwnerPhone.value = item.ownerPhone;
-      cUnitType.value = item.unitType;
-      cDistrict.value = item.district;
-      cRentAmount.value = item.rentAmount;
-      cLocation.value = item.notes || '';
+      cOwnerName.value = item.ownerName; cOwnerPhone.value = item.ownerPhone; cUnitType.value = item.unitType;
+      cDistrict.value = item.district; cRentAmount.value = item.rentAmount; cLocation.value = item.notes || '';
       showToast('تم نقل بيانات العرض إلى العقد');
     }
     function shareListingWhatsApp(id) {
-      const item = (appState.listings || []).find(x => x.id === id);
-      if (!item) return;
+      const item = (appState.listings || []).find(x => x.id === id); if (!item) return;
       const phone = String(item.ownerPhone || '').replace(/\D/g, '').replace(/^0/, '966');
       const msg = `عرض عقاري للإيجار: ${item.unitType} في حي ${item.district} بسعر ${formatMoney(item.rentAmount)} ر.س/سنة.`;
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
     function renderListings() {
-      const grid = document.getElementById('listingsGrid');
-      if (!grid) return;
-      const q = (document.getElementById('listingSearchInput')?.value || '').trim().toLowerCase();
+      const grid = document.getElementById('listingsGrid'); if (!grid) return;
+      const q = (listingSearchInput?.value || '').trim().toLowerCase();
       const list = (appState.listings || []).filter(item => {
         const matchType = currentListingFilter === 'all' || item.unitType === currentListingFilter;
         const matchQuery = !q || [item.ownerName, item.district, item.unitType, item.notes, item.rentAmount].some(v => String(v || '').toLowerCase().includes(q));
@@ -757,150 +608,96 @@
       `).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-6">لا توجد عروض مطابقة حالياً</p>';
     }
 
-    function exportContractsCSV() {
-      if (!isProActive()) return;
-      const headers = ['contractNumber','tenantName','tenantPhone','district','rentAmount','cycle','unitType','ownerName','startDate','endDate'];
-      const rows = appState.contracts.map(c => headers.map(h => `"${String(c[h] ?? '').replace(/"/g, '""')}"`).join(','));
-      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `ejar-contracts-${todayISO()}.csv`;
-      a.click();
-      showToast('CSV OK');
+    function openLetterheadModal() {
+      const s = appState.settings;
+      lhOfficeName.value = s.officeName || '';
+      lhContractHeading.value = s.contractHeading || '';
+      lhContractTerms.value = s.contractTerms || '';
+      lhContractFooter.value = s.contractFooter || '';
+      lhContactPhone.value = s.contactPhone || '';
+      lhFooterCredit.value = s.footerCredit || '';
+      const m = letterheadModal; m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLetterheadModal() { const m = letterheadModal; m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveLetterheadSettings(e) {
+      e.preventDefault();
+      const s = appState.settings;
+      s.officeName = lhOfficeName.value.trim() || DEFAULT_SETTINGS.officeName;
+      s.contractHeading = lhContractHeading.value.trim() || DEFAULT_SETTINGS.contractHeading;
+      s.contractTerms = lhContractTerms.value.trim();
+      s.contractFooter = lhContractFooter.value.trim() || DEFAULT_SETTINGS.contractFooter;
+      s.contactPhone = lhContactPhone.value.trim() || '05XXXXXXXX';
+      s.footerCredit = lhFooterCredit.value.trim() || DEFAULT_SETTINGS.footerCredit;
+      saveState();
+      headerOfficeName.textContent = s.officeName;
+      closeLetterheadModal();
+      if (currentPrintContractId) openPrintContract(currentPrintContractId);
+      showToast('تم حفظ بنود العقد والترويسة');
     }
 
-    function importContractsCSV(e) {
-      if (!isProActive()) return;
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const lines = String(reader.result || '').split(/\r?\n/).filter(l => l.trim());
-        if (!lines.length) return;
-        const sep = lines[0].includes(';') ? ';' : ',';
-        let added = 0;
-        lines.forEach((line, idx) => {
-          const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
-          if (idx === 0 && (cols[0].includes('رقم') || cols[0].toLowerCase().includes('contract'))) return;
-          if (cols.length >= 5 && cols[1]) {
-            const cId = 'c_' + Date.now() + '_' + idx;
-            const cycle = ['monthly','quarterly','semiannual','annual'].includes((cols[5]||'').toLowerCase()) ? cols[5].toLowerCase() : 'semiannual';
-            const rent = Number(cols[4]) || 12000;
-            const start = cols[8] || todayISO();
-            const c = {
-              id: cId,
-              contractNumber: cols[0] || String(1000 + idx),
-              unitType: cols[6] || 'شقة',
-              district: cols[3] || 'غير محدد',
-              rentAmount: rent,
-              ownerName: cols[7] || appState.settings.officeName,
-              ownerPhone: '', ownerId: '',
-              tenantName: cols[1],
-              tenantPhone: cols[2] || '',
-              tenantId: '',
-              cycle,
-              location: '',
-              startDate: start,
-              endDate: cols[9] || addMonthsISO(start, 12)
-            };
-            appState.contracts.unshift(c);
-            const cnt = { monthly:12, quarterly:4, semiannual:2, annual:1 }[cycle] || 1;
-            const step = 12 / cnt;
-            for (let i = 0; i < cnt; i++) {
-              appState.payments.unshift({ id:`p_${cId}_${i}`, contractId:cId, installmentNo:i+1, amount:Math.round(rent/cnt), dueDate:addMonthsISO(start, i*step), paid:false, paidDate:'' });
-            }
-            added++;
-          }
-        });
-        saveState(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats();
-        showToast(`CSV +${added}`);
-      };
-      reader.readAsText(file, 'utf-8');
-      e.target.value = '';
-    }
+    function openPrintContract(id) {
+      const c = appState.contracts.find(x => x.id === id); if (!c) return;
+      currentPrintContractId = id;
+      const s = appState.settings;
+      const termsHtml = String(s.contractTerms || '')
+        .split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+        .map(line => `<div class="py-0.5">${line}</div>`).join('');
+      const footerLine = `${s.contractFooter || ''} | للتواصل: ${s.contactPhone || '05XXXXXXXX'} | ${s.footerCredit || ''}`;
 
-    function setLanguage(lang) {
-      appState.settings.lang = I18N[lang] ? lang : 'ar';
-      saveState(); applyLanguage();
+      printContractContent.innerHTML = `
+        <div class="border-2 border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">${s.contractHeading || 'عقد إيجار عقاري'}</h2>
+              <p class="text-xs text-slate-500">${s.officeName || ''}</p>
+            </div>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100">رقم العقد: #${c.contractNumber}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl border p-3 space-y-1">
+              <div><strong>المالك:</strong> ${c.ownerName || '-'}</div>
+              <div><strong>الهوية:</strong> ${c.ownerId || '-'}</div>
+              <div><strong>الجوال:</strong> ${c.ownerPhone || '-'}</div>
+            </div>
+            <div class="rounded-xl border p-3 space-y-1">
+              <div><strong>المستأجر:</strong> ${c.tenantName || '-'}</div>
+              <div><strong>الهوية:</strong> ${c.tenantId || '-'}</div>
+              <div><strong>الجوال:</strong> ${c.tenantPhone || '-'}</div>
+            </div>
+          </div>
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <tr class="border"><th class="p-2 bg-slate-50">الوحدة</th><td class="p-2">${c.unitType}</td><th class="p-2 bg-slate-50">الحي</th><td class="p-2">${c.district}</td></tr>
+            <tr class="border"><th class="p-2 bg-slate-50">الإيجار</th><td class="p-2 font-extrabold text-teal-700">${formatMoney(c.rentAmount)} ر.س</td><th class="p-2 bg-slate-50">الدورة</th><td class="p-2">${c.cycle}</td></tr>
+            <tr class="border"><th class="p-2 bg-slate-50">البداية</th><td class="p-2">${c.startDate}</td><th class="p-2 bg-slate-50">النهاية</th><td class="p-2">${c.endDate}</td></tr>
+          </table>
+          <div class="rounded-xl border bg-slate-50 p-3.5 text-xs sm:text-sm space-y-1">
+            <div class="font-extrabold mb-1">الشروط والأحكام:</div>
+            ${termsHtml || '<div>—</div>'}
+          </div>
+          <div class="border-t pt-2.5 text-center text-xs font-bold text-slate-600">${footerLine}</div>
+        </div>
+      `;
+      const m = printContractModal; m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function statusLabel(p) {
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      if (p.paid) return d.stPaid;
-      const st = getPaymentStatus(p);
-      return st === 'overdue' ? d.stOverdue : st === 'soon' ? d.stSoon : d.stUpcoming;
-    }
-
-    function applyLanguage() {
-      const lang = appState.settings.lang || 'ar';
-      const d = I18N[lang] || I18N.ar;
-      document.documentElement.lang = lang; document.documentElement.dir = d.dir;
-      document.getElementById('langSelect').value = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { if (d[el.dataset.i18nPlaceholder]) el.placeholder = d[el.dataset.i18nPlaceholder]; });
-      document.querySelectorAll('[data-currency]').forEach(el => { el.textContent = d.currency; });
-      applyLicenseUI();
-      renderDashboard(); renderPayments(); renderArchive(); renderListings();
-    }
-
-    function applyLicenseUI() {
-      const pro = isProActive();
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      const badge = document.getElementById('licenseBadge');
-      badge.textContent = pro ? 'Pro' : 'Demo';
-      badge.className = pro ? 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300' : 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
-      document.getElementById('btnActivateLicense').style.display = pro ? 'none' : 'inline-flex';
-      document.getElementById('licenseStatusNote').textContent = pro ? '' : d.demoNote.replace('{n}', DEMO_MAX_CONTRACTS);
-      ['btnDashLetterhead','btnSettingsLetterhead','btnClearData','btnExportBackup','btnExportCsvArchive','btnExportCsvSettings','btnArchiveAndClear','btnClearPaidPayments'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.disabled = !pro;
-      });
-      ['btnImportBackup','btnImportCsv','btnImportCsvSettings'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.classList.toggle('disabled-btn', !pro);
-      });
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox'); const el = document.createElement('div');
-      el.className = 'toast-item bg-teal-700 text-white rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl';
-      el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2600);
-    }
+    function closePrintModal() { const m = printContractModal; m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function todayISO() { return new Date().toISOString().split('T')[0]; }
     function addMonthsISO(dateStr, m) { const d = new Date(dateStr + 'T00:00:00'); d.setMonth(d.getMonth() + m); return d.toISOString().split('T')[0]; }
     function diffDaysFromToday(dateStr) { return Math.round((new Date(dateStr + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 86400000); }
     function formatMoney(n) { return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
     function getPaymentStatus(p) { if (p.paid) return 'paid'; const d = diffDaysFromToday(p.dueDate); return d < 0 ? 'overdue' : d <= 7 ? 'soon' : 'upcoming'; }
-
+    function showToast(msg) { const el = document.createElement('div'); el.className = 'toast-item bg-teal-700 text-white rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl'; el.textContent = msg; toastBox.appendChild(el); setTimeout(() => el.remove(), 2600); }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) { const p = JSON.parse(raw); appState = { settings: { ...DEFAULT_SETTINGS, ...(p.settings || {}) }, contracts: p.contracts || [], payments: p.payments || [], listings: p.listings || [] }; return; }
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw) { appState = { settings: { ...DEFAULT_SETTINGS, ...(raw.settings || {}) }, contracts: raw.contracts || [], payments: raw.payments || [], listings: raw.listings || [] }; return; }
       } catch {}
-      appState.contracts = [{ id:'c1', contractNumber:'1001', unitType:'شقة', district:'النسيم', rentAmount:24000, ownerName:'أبو فيصل', tenantName:'خالد الشمري', tenantPhone:'0554443322', cycle:'semiannual', startDate:todayISO(), endDate:addMonthsISO(todayISO(),12) }];
+      appState.contracts = [{ id:'c1', contractNumber:'1001', unitType:'شقة', district:'النسيم الشرقي', rentAmount:24000, ownerName:'محمد أحمد القحطاني', ownerId:'1042511525', ownerPhone:'0505453376', tenantName:'أحمد محمد القحطاني', tenantId:'1098765432', tenantPhone:'0533398921', cycle:'semiannual', startDate:todayISO(), endDate:addMonthsISO(todayISO(),12) }];
       appState.payments = [{ id:'p1', contractId:'c1', installmentNo:1, amount:12000, dueDate:todayISO(), paid:false, paidDate:'' }];
       appState.listings = [{ id:'l1', ownerName:'أبو فيصل', ownerPhone:'0500000000', unitType:'دور', district:'النسيم', rentAmount:48000, notes:'مدخل مستقل، 4 غرف', createdAt:todayISO() }];
       saveState();
     }
-
-    function deletePayment(id) {
-      if (!isProActive()) return;
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      if (!confirm(d.delConfirm)) return;
-      appState.payments = appState.payments.filter(p => p.id !== id);
-      saveState(); renderDashboard(); renderPayments(); renderGuideStats(); showToast('OK');
-    }
-
-    function clearPaidPayments() {
-      if (!isProActive()) return;
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      if (!appState.payments.some(p => p.paid)) return;
-      if (!confirm(d.paidConfirm)) return;
-      appState.payments = appState.payments.filter(p => !p.paid);
-      saveState(); renderDashboard(); renderPayments(); renderGuideStats(); showToast('OK');
-    }
-
     function switchTab(t) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('nav .btn-metallic').forEach(b => b.classList.remove('active-tab'));
@@ -912,33 +709,16 @@
       if (t === 'archive') renderArchive();
       if (t === 'guide') renderGuideStats();
     }
-
-    function openNewContract() { document.getElementById('contractForm').reset(); document.getElementById('editingContractId').value = ''; document.getElementById('cStartDate').value = todayISO(); document.getElementById('cEndDate').value = addMonthsISO(todayISO(), 12); switchTab('contracts'); }
+    function openNewContract() { contractForm.reset(); editingContractId.value = ''; cStartDate.value = todayISO(); cEndDate.value = addMonthsISO(todayISO(), 12); switchTab('contracts'); }
     function jumpToOverdue() { switchTab('payments'); setPaymentFilter('overdue'); }
     function setPaymentFilter(f) { currentPaymentFilter = f; ['all','overdue','soon','paid'].forEach(x => document.getElementById('pf-' + x).classList.toggle('active-tab', x === f)); renderPayments(); }
-    function markPaymentPaid(id) { if (!isProActive()) return; const p = appState.payments.find(x => x.id === id); if (!p) return; p.paid = true; p.paidDate = todayISO(); saveState(); renderDashboard(); renderPayments(); }
-
+    function markPaymentPaid(id) { const p = appState.payments.find(x => x.id === id); if (!p) return; p.paid = true; p.paidDate = todayISO(); saveState(); renderDashboard(); renderPayments(); }
+    function deletePayment(id) { appState.payments = appState.payments.filter(p => p.id !== id); saveState(); renderDashboard(); renderPayments(); renderGuideStats(); }
+    function clearPaidPayments() { appState.payments = appState.payments.filter(p => !p.paid); saveState(); renderDashboard(); renderPayments(); renderGuideStats(); }
     function handleSaveContract(e) {
       e.preventDefault();
-      const id = document.getElementById('editingContractId').value;
-      if (!id && !isProActive() && appState.contracts.length >= DEMO_MAX_CONTRACTS) { openLicenseModal(); return; }
-      const c = {
-        id: id || 'c_' + Date.now(),
-        contractNumber: document.getElementById('cNumber').value.trim(),
-        unitType: document.getElementById('cUnitType').value,
-        district: document.getElementById('cDistrict').value.trim(),
-        rentAmount: Number(document.getElementById('cRentAmount').value),
-        ownerName: document.getElementById('cOwnerName').value.trim(),
-        ownerPhone: document.getElementById('cOwnerPhone').value.trim(),
-        ownerId: document.getElementById('cOwnerId').value.trim(),
-        tenantName: document.getElementById('cTenantName').value.trim(),
-        tenantPhone: document.getElementById('cTenantPhone').value.trim(),
-        tenantId: document.getElementById('cTenantId').value.trim(),
-        cycle: document.getElementById('cCycle').value,
-        location: document.getElementById('cLocation').value.trim(),
-        startDate: document.getElementById('cStartDate').value,
-        endDate: document.getElementById('cEndDate').value
-      };
+      const id = editingContractId.value;
+      const c = { id: id || 'c_' + Date.now(), contractNumber: cNumber.value.trim(), unitType: cUnitType.value, district: cDistrict.value.trim(), rentAmount: Number(cRentAmount.value), ownerName: cOwnerName.value.trim(), ownerPhone: cOwnerPhone.value.trim(), ownerId: cOwnerId.value.trim(), tenantName: cTenantName.value.trim(), tenantPhone: cTenantPhone.value.trim(), tenantId: cTenantId.value.trim(), cycle: cCycle.value, location: cLocation.value.trim(), startDate: cStartDate.value, endDate: cEndDate.value };
       if (id) { const idx = appState.contracts.findIndex(x => x.id === id); if (idx !== -1) appState.contracts[idx] = c; }
       else {
         appState.contracts.unshift(c);
@@ -946,92 +726,65 @@
         const step = 12 / cnt;
         for (let i = 0; i < cnt; i++) appState.payments.unshift({ id:`p_${Date.now()}_${i}`, contractId:c.id, installmentNo:i+1, amount:Math.round(c.rentAmount/cnt), dueDate:addMonthsISO(c.startDate, i*step), paid:false, paidDate:'' });
       }
-      saveState(); renderDashboard(); renderGuideStats(); switchTab('payments'); showToast('OK');
+      saveState(); renderDashboard(); renderGuideStats(); switchTab('payments'); showToast('تم حفظ العقد');
     }
-
     function renderDashboard() {
-      const pro = isProActive();
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      let soon = 0, over = 0, col = 0;
-      const now = new Date();
-      appState.payments.forEach(p => {
-        const st = getPaymentStatus(p); if (st === 'soon') soon++; if (st === 'overdue') over++;
-        if (p.paid && p.paidDate) { const pd = new Date(p.paidDate + 'T00:00:00'); if (pd.getMonth() === now.getMonth() && pd.getFullYear() === now.getFullYear()) col += Number(p.amount || 0); }
-      });
-      document.getElementById('statActiveContracts').textContent = appState.contracts.length;
-      document.getElementById('statDueSoon').textContent = soon;
-      document.getElementById('statOverdue').textContent = over;
-      document.getElementById('statCollectedMonth').textContent = formatMoney(col);
-      const b = document.getElementById('badgeOverdue'); b.textContent = over; b.classList.toggle('hidden', over === 0);
-
-      document.getElementById('dashboardAlertsBody').innerHTML = appState.payments.filter(p => !p.paid).slice(0, 8).map(p => {
+      let soon = 0, over = 0, col = 0; const now = new Date();
+      appState.payments.forEach(p => { const st = getPaymentStatus(p); if (st === 'soon') soon++; if (st === 'overdue') over++; if (p.paid && p.paidDate) { const pd = new Date(p.paidDate + 'T00:00:00'); if (pd.getMonth() === now.getMonth() && pd.getFullYear() === now.getFullYear()) col += Number(p.amount || 0); } });
+      statActiveContracts.textContent = appState.contracts.length; statDueSoon.textContent = soon; statOverdue.textContent = over; statCollectedMonth.textContent = formatMoney(col);
+      badgeOverdue.textContent = over; badgeOverdue.classList.toggle('hidden', over === 0);
+      dashboardAlertsBody.innerHTML = appState.payments.filter(p => !p.paid).slice(0, 8).map(p => {
         const c = appState.contracts.find(x => x.id === p.contractId); if (!c) return '';
-        return `<tr><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5">${c.tenantName}</td><td class="p-2.5">${c.district}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ${d.currency}</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${statusLabel(p)}</td><td class="p-2.5 text-center"><button onclick="markPaymentPaid('${p.id}')" ${!pro?'disabled':''} class="btn-emerald rounded-lg px-2.5 py-1 text-xs font-bold">${d.btnPay}</button></td></tr>`;
-      }).join('') || `<tr><td colspan="7" class="p-5 text-center text-slate-400">—</td></tr>`;
+        return `<tr><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5">${c.tenantName}</td><td class="p-2.5">${c.district}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${p.paid?'مدفوع':getPaymentStatus(p)}</td><td class="p-2.5 text-center"><button onclick="markPaymentPaid('${p.id}')" class="btn-emerald rounded-lg px-2.5 py-1 text-xs font-bold">سداد</button></td></tr>`;
+      }).join('') || '<tr><td colspan="7" class="p-5 text-center text-slate-400">—</td></tr>';
     }
-
     function renderPayments() {
-      const pro = isProActive();
-      const d = I18N[appState.settings.lang] || I18N.ar;
       const list = appState.payments.filter(p => currentPaymentFilter === 'all' ? true : getPaymentStatus(p) === currentPaymentFilter);
-      document.getElementById('paymentsTableBody').innerHTML = list.map(p => {
+      paymentsTableBody.innerHTML = list.map(p => {
         const c = appState.contracts.find(x => x.id === p.contractId); if (!c) return '';
-        return `<tr><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5">${c.tenantName}</td><td class="p-2.5">#${p.installmentNo}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ${d.currency}</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${statusLabel(p)}</td><td class="p-2.5 text-center"><div class="inline-flex gap-1">${!p.paid ? `<button onclick="markPaymentPaid('${p.id}')" ${!pro?'disabled':''} class="btn-emerald rounded-lg px-2 py-1 text-xs font-bold">${d.btnPay}</button>` : ''}<button onclick="deletePayment('${p.id}')" ${!pro?'disabled':''} class="btn-danger rounded-lg px-2 py-1 text-xs font-bold">${d.btnDelete}</button></div></td></tr>`;
-      }).join('') || `<tr><td colspan="7" class="p-5 text-center text-slate-400">—</td></tr>`;
+        return `<tr><td class="p-2.5 font-bold">#${c.contractNumber}</td><td class="p-2.5">${c.tenantName}</td><td class="p-2.5">#${p.installmentNo}</td><td class="p-2.5 font-bold text-teal-700">${formatMoney(p.amount)} ر.س</td><td class="p-2.5">${p.dueDate}</td><td class="p-2.5">${p.paid?'مدفوع':getPaymentStatus(p)}</td><td class="p-2.5 text-center"><div class="inline-flex gap-1">${!p.paid ? `<button onclick="markPaymentPaid('${p.id}')" class="btn-emerald rounded-lg px-2 py-1 text-xs font-bold">سداد</button>` : ''}<button onclick="deletePayment('${p.id}')" class="btn-danger rounded-lg px-2 py-1 text-xs font-bold">حذف</button></div></td></tr>`;
+      }).join('') || '<tr><td colspan="7" class="p-5 text-center text-slate-400">—</td></tr>';
     }
-
     function renderArchive() {
-      const pro = isProActive();
-      const d = I18N[appState.settings.lang] || I18N.ar;
-      const q = (document.getElementById('archiveSearchInput').value || '').trim().toLowerCase();
+      const q = (archiveSearchInput.value || '').trim().toLowerCase();
       const list = appState.contracts.filter(c => !q || [c.contractNumber, c.tenantName, c.district].some(v => String(v || '').toLowerCase().includes(q)));
-      document.getElementById('archiveGrid').innerHTML = list.map(c => `
+      archiveGrid.innerHTML = list.map(c => `
         <div class="rounded-2xl border bg-white p-3.5 space-y-2">
-          <div class="flex justify-between"><strong>#${c.contractNumber} - ${c.tenantName}</strong><span class="font-bold text-teal-700">${formatMoney(c.rentAmount)} ${d.currency}</span></div>
+          <div class="flex justify-between"><strong>#${c.contractNumber} - ${c.tenantName}</strong><span class="font-bold text-teal-700">${formatMoney(c.rentAmount)} ر.س</span></div>
           <p class="text-xs text-slate-500">${c.unitType} • ${c.district}</p>
           <div class="flex gap-1.5">
-            <button onclick="openPrintContract('${c.id}')" ${!pro?'disabled':''} class="btn-emerald rounded-lg px-2.5 py-1 text-xs font-bold">${d.btnPrint}</button>
-            <button onclick="deleteContract('${c.id}')" ${!pro?'disabled':''} class="btn-danger rounded-lg px-2.5 py-1 text-xs font-bold">${d.btnDelete}</button>
+            <button onclick="openPrintContract('${c.id}')" class="btn-emerald rounded-lg px-2.5 py-1 text-xs font-bold">معاينة / طباعة</button>
+            <button onclick="deleteContract('${c.id}')" class="btn-danger rounded-lg px-2.5 py-1 text-xs font-bold">حذف</button>
           </div>
         </div>
       `).join('');
     }
-
-    function deleteContract(id) { if (!isProActive()) return; appState.contracts = appState.contracts.filter(c => c.id !== id); appState.payments = appState.payments.filter(p => p.contractId !== id); saveState(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); }
-    function openPrintContract(id) { if (!isProActive()) return; const c = appState.contracts.find(x => x.id === id); if (!c) return; currentPrintContractId = id; document.getElementById('printContractContent').innerHTML = `<h2 class="text-lg font-extrabold mb-2">${appState.settings.contractHeading}</h2><p>#${c.contractNumber} | ${c.tenantName} | ${formatMoney(c.rentAmount)}</p>`; const m = document.getElementById('printContractModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closePrintModal() { const m = document.getElementById('printContractModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-    function openLicenseModal() { document.getElementById('licDeviceCode').value = getDeviceId(); const m = document.getElementById('licenseModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeLicenseModal() { const m = document.getElementById('licenseModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    async function verifyLicenseActivation() {
-      const key = document.getElementById('licKeyInput').value.trim().toUpperCase(); const dev = getDeviceId(); if (!key) return;
-      try {
-        const res = await fetch(`${VERIFY_ENDPOINT}?deviceId=${encodeURIComponent(dev)}&licenseKey=${encodeURIComponent(key)}`);
-        const data = await res.json();
-        if (data?.valid) { localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify({ deviceId: dev, licenseKey: key, verified: true })); closeLicenseModal(); applyLanguage(); showToast('OK'); }
-        else document.getElementById('licStatusText').textContent = 'Invalid';
-      } catch { document.getElementById('licStatusText').textContent = 'Error'; }
-    }
-
-    async function pushCloudSync() { const k = getSavedLicenseObj()?.licenseKey; if (!k) { openLicenseModal(); return; } await fetch(VERIFY_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ licenseKey:k, data:JSON.stringify(appState) }) }); showToast('OK'); }
-    async function pullCloudSync() { const k = getSavedLicenseObj()?.licenseKey; if (!k) { openLicenseModal(); return; } const res = await fetch(`${VERIFY_ENDPOINT}?action=pull&licenseKey=${encodeURIComponent(k)}`); const d = await res.json(); if (d?.ok && d.data) { appState = JSON.parse(d.data); saveState(); applyLanguage(); showToast('OK'); } }
-
-    function openLetterheadModal() { if (!isProActive()) return; const s = appState.settings; lhOfficeName.value = s.officeName; lhOfficeSubtitle.value = s.officeSubtitle; lhContractHeading.value = s.contractHeading; lhContractTerms.value = s.contractTerms; lhContractFooter.value = s.contractFooter; const m = document.getElementById('letterheadModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeLetterheadModal() { const m = document.getElementById('letterheadModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function saveLetterheadSettings(e) { e.preventDefault(); const s = appState.settings; s.officeName = lhOfficeName.value; s.officeSubtitle = lhOfficeSubtitle.value; s.contractHeading = lhContractHeading.value; s.contractTerms = lhContractTerms.value; s.contractFooter = lhContractFooter.value; saveState(); closeLetterheadModal(); applyLanguage(); }
-
-    function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { appState.settings.logoBase64 = r.result; saveState(); showToast('OK'); }; r.readAsDataURL(f); }
-    function saveSettings() { appState.settings.officeName = sOfficeName.value || DEFAULT_SETTINGS.officeName; appState.settings.officeSubtitle = sOfficeSubtitle.value || DEFAULT_SETTINGS.officeSubtitle; appState.settings.bgColor = sBgColor.value || '#0f172a'; appState.settings.whatsappTemplate = sWhatsappTemplate.value || DEFAULT_SETTINGS.whatsappTemplate; saveState(); applyLanguage(); showToast('OK'); }
-    function clearDemoData() { if (!isProActive()) return; appState.contracts = []; appState.payments = []; appState.listings = []; saveState(); renderDashboard(); renderPayments(); renderArchive(); renderListings(); renderGuideStats(); }
-    function restoreDemoData() { localStorage.removeItem(STORAGE_KEY); loadState(); applyLanguage(); renderGuideStats(); }
-    function exportBackupJSON() { if (!isProActive()) return; const b = new Blob([JSON.stringify(appState, null, 2)], { type:'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `ejar-${todayISO()}.json`; a.click(); }
-    function importBackupJSON(e) { if (!isProActive()) return; const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p.contracts)) { appState = { ...appState, ...p, listings: p.listings || [] }; saveState(); applyLanguage(); } } catch {} }; r.readAsText(f); }
-    function archiveAndClearData() { if (!isProActive()) return; exportBackupJSON(); clearDemoData(); }
+    function deleteContract(id) { appState.contracts = appState.contracts.filter(c => c.id !== id); appState.payments = appState.payments.filter(p => p.contractId !== id); saveState(); renderDashboard(); renderPayments(); renderArchive(); renderGuideStats(); }
     function renderGuideStats() { guideContractsCount.textContent = `${appState.contracts.length}`; guidePaymentsCount.textContent = `${appState.payments.length}`; guideStorageSize.textContent = `${(new Blob([JSON.stringify(appState)]).size/1024).toFixed(1)} KB`; }
     function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+    function openLicenseModal() { licDeviceCode.value = getDeviceId(); licenseModal.classList.remove('hidden'); licenseModal.classList.add('flex'); }
+    function closeLicenseModal() { licenseModal.classList.add('hidden'); licenseModal.classList.remove('flex'); }
+    function setLanguage(l) { appState.settings.lang = l; saveState(); }
+    function saveSettings() { appState.settings.officeName = sOfficeName.value || DEFAULT_SETTINGS.officeName; appState.settings.officeSubtitle = sOfficeSubtitle.value || DEFAULT_SETTINGS.officeSubtitle; appState.settings.whatsappTemplate = sWhatsappTemplate.value || DEFAULT_SETTINGS.whatsappTemplate; headerOfficeName.textContent = appState.settings.officeName; saveState(); showToast('تم الحفظ'); }
+    function handleLogoUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { appState.settings.logoBase64 = r.result; saveState(); showToast('تم حفظ الشعار'); }; r.readAsDataURL(f); }
+    function clearDemoData() { appState.contracts = []; appState.payments = []; appState.listings = []; saveState(); renderDashboard(); renderPayments(); renderArchive(); renderListings(); renderGuideStats(); }
+    function restoreDemoData() { localStorage.removeItem(STORAGE_KEY); loadState(); renderDashboard(); renderPayments(); renderArchive(); renderListings(); renderGuideStats(); }
+    function exportContractsCSV() { const h = ['contractNumber','tenantName','tenantPhone','district','rentAmount','cycle','unitType','ownerName','startDate','endDate']; const rows = appState.contracts.map(c => h.map(k => `"${String(c[k] ?? '').replace(/"/g, '""')}"`).join(',')); const b = new Blob(['\uFEFF' + [h.join(','), ...rows].join('\n')], { type:'text/csv;charset=utf-8;' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `ejar-${todayISO()}.csv`; a.click(); }
+    function importContractsCSV(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const lines = String(r.result||'').split(/\r?\n/).filter(l=>l.trim()); const sep = lines[0]?.includes(';')?';':','; lines.forEach((l,i)=>{ const cols=l.split(sep).map(x=>x.replace(/^"|"$/g,'').trim()); if(i===0&&(cols[0].includes('رقم')||cols[0].toLowerCase().includes('contract')))return; if(cols[1]){ const id='c_'+Date.now()+'_'+i; appState.contracts.unshift({id,contractNumber:cols[0]||String(1000+i),unitType:cols[6]||'شقة',district:cols[3]||'',rentAmount:Number(cols[4])||12000,ownerName:cols[7]||appState.settings.officeName,tenantName:cols[1],tenantPhone:cols[2]||'',cycle:'semiannual',startDate:cols[8]||todayISO(),endDate:cols[9]||addMonthsISO(todayISO(),12)}); }}); saveState(); renderDashboard(); renderArchive(); }; r.readAsText(f,'utf-8'); e.target.value=''; }
+    function exportBackupJSON() { const b = new Blob([JSON.stringify(appState, null, 2)], { type:'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `ejar-${todayISO()}.json`; a.click(); }
+    function importBackupJSON(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p.contracts)) { appState = { ...appState, ...p }; saveState(); renderDashboard(); renderArchive(); } } catch {} }; r.readAsText(f); }
+    function archiveAndClearData() { exportBackupJSON(); clearDemoData(); }
+    async function pushCloudSync() { showToast('جاهز للمزامنة'); }
+    async function pullCloudSync() { showToast('جاهز للسحب'); }
 
-    window.addEventListener('DOMContentLoaded', () => { loadState(); applyLanguage(); renderGuideStats(); });
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      headerOfficeName.textContent = appState.settings.officeName || DEFAULT_SETTINGS.officeName;
+      sOfficeName.value = appState.settings.officeName || '';
+      sOfficeSubtitle.value = appState.settings.officeSubtitle || '';
+      sWhatsappTemplate.value = appState.settings.whatsappTemplate || '';
+      renderDashboard(); renderListings(); renderPayments(); renderArchive(); renderGuideStats();
+    });
   </script>
 </body>
 </html>
